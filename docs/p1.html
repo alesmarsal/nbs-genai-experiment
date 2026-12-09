@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The ruler — Generative AI at a central bank</title>
+<link rel="stylesheet" href="static/dash.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="static/dash.js"></script>
+</head>
+<body>
+<div class="wip" role="note">⚠ Work in progress — results under revision, not for citation</div>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+  <div class="brand">Generative AI at a central bank<small>Field experiment — working results</small></div>
+<div class="group">Story</div>  <a href="index.html" class="">Overview</a>
+  <a href="p0.html" class="">Data map</a>
+  <a href="grades.html" class="">Grade distributions</a>
+  <a href="p1.html" class="on">The ruler</a>
+  <a href="p2.html" class="">Mean effects</a>
+  <a href="p3.html" class="">Distribution</a>
+  <a href="p4.html" class="">Worker margin</a>
+  <a href="p5.html" class="">Tasks and domains</a>
+  <a href="p6.html" class="">Mechanism pair</a>
+  <a href="p7.html" class="">Beliefs and experience</a>
+<div class="group">Reference</div>  <a href="methods.html" class="">Methods</a>
+  <a href="changelog.html" class="">Changelog</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>The ruler</h1>
+<span class="pill ok">✓ checks pass</span>  </header>
+<p class="lede">Before any effect is read, three facts about the measuring instrument: the rubric is capped and
+the caps bind unevenly; the two tasks of a pair are not equally hard; and one task per category leaves a lot of
+noise in any ranking of workers.</p>
+<div class="card">
+  <h2>How much of each arm sits on a cap</h2>
+  <p class="claim" id="c1"></p>
+  <div class="tabs" data-tabs="p1"><span class="lab">Alternatives</span>
+    <button class="on" data-tab="bars">Shares at 0 and at 10</button>
+    <button data-tab="stack">Stacked</button>
+    <button data-tab="ecdf">Cumulative distributions</button></div>
+  <div data-pane="p1:bars" class="on">
+    <div class="legend-row"><span class="key"><i class="sw ai"></i>With AI</span><span class="key"><i class="sw ctrl"></i>Without AI (control)</span></div>
+    <div id="bars" class="plot tall"></div></div>
+  <div data-pane="p1:stack">
+    <div class="legend-row"><span class="key"><i class="sw fourth"></i>Exactly 0</span><span class="key"><i class="sw" style="background:var(--axis)"></i>Between</span>
+      <span class="key"><i class="sw third"></i>Exactly 10</span></div>
+    <div id="stack" class="plot tall"></div></div>
+  <div data-pane="p1:ecdf">
+    <div class="legend-row"><span class="key"><i class="sw ai"></i>With AI</span><span class="key"><i class="sw ctrl"></i>Without AI (control)</span></div>
+    <div class="scroll"><div id="ecdf" class="plot wide"></div></div></div>
+  <p class="source">Scores are the two-grader mean on the 0–10 rubric. Source: <code>dash/stats</code>,
+  <code>dash/ecdf</code>. <span class="fid">F-002</span> <span class="fid">F-027</span></p>
+  <details class="tv"><summary>Table view</summary><div id="tb"></div></details>
+  <details class="tv"><summary>Table view: the same shares under each single grader</summary><div id="tg"></div></details>
+  <div class="caveats">Caveats
+    <ul>
+      <li>A worker is at 10 on the two-grader mean only if both graders award 10, so the mean shows smaller piles
+      than either grader does. <span id="cg"></span> <span class="fid">F-031</span></li>
+    </ul>
+  </div>
+</div>
+<div class="card">
+  <h2>The twins are not equally hard</h2>
+  <p class="claim">Each category has one task in set A and one in set B. Without AI, the two differ in mean score by
+  up to several rubric points, so a worker's result on one twin is a noisy stand-in for the other.
+  <span class="fid">F-002</span> <span class="fid">F-020</span></p>
+  <div class="legend-row"><span class="key"><i class="sw third"></i>Set A task</span><span class="key"><i class="sw fourth"></i>Set B task</span></div>
+  <div id="twins" class="plot"></div>
+  <details class="tv"><summary>Table view</summary><div id="tt"></div></details>
+</div>
+<div class="card">
+  <h2>How far two rankings of the same workers disagree by measurement alone</h2>
+  <p class="claim" id="c3"></p>
+  <div id="floors" class="plot short"></div>
+  <p class="source">Each worker's change in comparative advantage is computed twice from the same data, re-drawing
+  which grader's score is used, which task of each pair, or both; the two rankings are then correlated. 200
+  replicate pairs. Source: <code>dash/floors</code>. <span class="fid">F-006</span></p>
+  <details class="tv" open><summary>Table view</summary><div id="tf"></div></details>
+  <div class="caveats">Caveats
+    <ul>
+      <li>A cap hides differences among everyone who reaches it. The normalised score reduces the distortion of
+      means but cannot recover what the cap hides.</li>
+      <li>The analytical pair is the extreme case: nine in ten workers score 10 on Q5_A in both arms, and two thirds
+      of controls score 0 on Q5_B. It is excluded from the comparative-advantage composites.</li>
+      <li>The noise floor is why this site makes no claim about any individual worker's response to AI.</li>
+    </ul>
+  </div>
+</div>
+  <footer class="page">
+    Built 2026-12-09 · analysis commit <code>a95928f</code> ·
+Work in progress — results under revision, not for citation  </footer>
+</main>
+</div>
+<script>const P = {"bounds": [{"category": "rc", "ceil_c": 0.3636, "ceil_t": 0.9286, "floor_c": 0.0227, "floor_t": 0.0, "mean_c": 7.3864, "mean_t": 9.7143, "n_c": 44, "n_t": 56, "sd_c": 2.4892, "unit": "Q1_A"}, {"category": "nc", "ceil_c": 0.0, "ceil_t": 0.0357, "floor_c": 0.0455, "floor_t": 0.0, "mean_c": 4.2159, "mean_t": 7.1786, "n_c": 44, "n_t": 56, "sd_c": 1.9982, "unit": "Q2_A"}, {"category": "rm", "ceil_c": 0.0, "ceil_t": 0.0, "floor_c": 0.1136, "floor_t": 0.0357, "mean_c": 7.7159, "mean_t": 7.8214, "n_c": 44, "n_t": 56, "sd_c": 2.8308, "unit": "Q3_A"}, {"category": "nm", "ceil_c": 0.0, "ceil_t": 0.4286, "floor_c": 0.0227, "floor_t": 0.0, "mean_c": 5.3864, "mean_t": 9.1607, "n_c": 44, "n_t": 56, "sd_c": 1.9938, "unit": "Q4_A"}, {"category": "a", "ceil_c": 0.9091, "ceil_t": 0.9286, "floor_c": 0.0227, "floor_t": 0.0536, "mean_c": 9.5227, "mean_t": 9.4286, "n_c": 44, "n_t": 56, "sd_c": 1.7717, "unit": "Q5_A"}, {"category": "lm", "ceil_c": 0.0, "ceil_t": 0.0, "floor_c": 0.0, "floor_t": 0.0192, "mean_c": 4.6375, "mean_t": 8.4327, "n_c": 40, "n_t": 52, "sd_c": 2.3804, "unit": "Q6_A"}, {"category": "ic", "ceil_c": 0.0227, "ceil_t": 0.7857, "floor_c": 0.1591, "floor_t": 0.0179, "mean_c": 6.1705, "mean_t": 9.6607, "n_c": 44, "n_t": 56, "sd_c": 3.3042, "unit": "Q7_A"}, {"category": "rc", "ceil_c": 0.0357, "ceil_t": 0.0, "floor_c": 0.4286, "floor_t": 0.0227, "mean_c": 2.5893, "mean_t": 7.0341, "n_c": 56, "n_t": 44, "sd_c": 3.2517, "unit": "Q1_B"}, {"category": "nc", "ceil_c": 0.3393, "ceil_t": 0.8864, "floor_c": 0.0, "floor_t": 0.0227, "mean_c": 6.5982, "mean_t": 9.5114, "n_c": 56, "n_t": 44, "sd_c": 2.9763, "unit": "Q2_B"}, {"category": "rm", "ceil_c": 0.5536, "ceil_t": 0.1136, "floor_c": 0.0, "floor_t": 0.0, "mean_c": 8.2768, "mean_t": 5.8068, "n_c": 56, "n_t": 44, "sd_c": 2.1254, "unit": "Q3_B"}, {"category": "nm", "ceil_c": 0.0, "ceil_t": 0.4318, "floor_c": 0.1071, "floor_t": 0.0227, "mean_c": 3.9732, "mean_t": 8.4659, "n_c": 56, "n_t": 44, "sd_c": 2.0547, "unit": "Q4_B"}, {"category": "a", "ceil_c": 0.2321, "ceil_t": 0.75, "floor_c": 0.6786, "floor_t": 0.1136, "mean_c": 2.7679, "mean_t": 8.1818, "n_c": 56, "n_t": 44, "sd_c": 4.2554, "unit": "Q5_B"}, {"category": "lm", "ceil_c": 0.0, "ceil_t": 0.5, "floor_c": 0.0714, "floor_t": 0.0227, "mean_c": 5.6429, "mean_t": 9.125, "n_c": 56, "n_t": 44, "sd_c": 2.1526, "unit": "Q6_B"}, {"category": "ic", "ceil_c": 0.0357, "ceil_t": 0.7273, "floor_c": 0.0357, "floor_t": 0.0455, "mean_c": 6.8839, "mean_t": 9.25, "n_c": 56, "n_t": 44, "sd_c": 2.4495, "unit": "Q7_B"}], "by_grader": [{"ceil_c": 0.35, "ceil_t": 0.9245, "floor_c": 0.1, "floor_t": 0.0189, "grader": "H1", "n_c": 40, "n_t": 53, "unit": "Q1_A"}, {"ceil_c": 0.0, "ceil_t": 0.0189, "floor_c": 0.05, "floor_t": 0.0, "grader": "H1", "n_c": 40, "n_t": 53, "unit": "Q2_A"}, {"ceil_c": 0.0, "ceil_t": 0.0, "floor_c": 0.1, "floor_t": 0.0377, "grader": "H1", "n_c": 40, "n_t": 53, "unit": "Q3_A"}, {"ceil_c": 0.1, "ceil_t": 0.8302, "floor_c": 0.0, "floor_t": 0.0, "grader": "H1", "n_c": 40, "n_t": 53, "unit": "Q4_A"}, {"ceil_c": 0.925, "ceil_t": 0.9245, "floor_c": 0.025, "floor_t": 0.0566, "grader": "H1", "n_c": 40, "n_t": 53, "unit": "Q5_A"}, {"ceil_c": 0.1, "ceil_t": 0.7308, "floor_c": 0.0, "floor_t": 0.0192, "grader": "H1", "n_c": 40, "n_t": 52, "unit": "Q6_A"}, {"ceil_c": 0.425, "ceil_t": 0.9434, "floor_c": 0.175, "floor_t": 0.0189, "grader": "H1", "n_c": 40, "n_t": 53, "unit": "Q7_A"}, {"ceil_c": 0.0377, "ceil_t": 0.0, "floor_c": 0.434, "floor_t": 0.025, "grader": "H1", "n_c": 53, "n_t": 40, "unit": "Q1_B"}, {"ceil_c": 0.3396, "ceil_t": 0.875, "floor_c": 0.0, "floor_t": 0.025, "grader": "H1", "n_c": 53, "n_t": 40, "unit": "Q2_B"}, {"ceil_c": 0.5283, "ceil_t": 0.1, "floor_c": 0.0, "floor_t": 0.0, "grader": "H1", "n_c": 53, "n_t": 40, "unit": "Q3_B"}, {"ceil_c": 0.0189, "ceil_t": 0.55, "floor_c": 0.1132, "floor_t": 0.05, "grader": "H1", "n_c": 53, "n_t": 40, "unit": "Q4_B"}, {"ceil_c": 0.2264, "ceil_t": 0.775, "floor_c": 0.6981, "floor_t": 0.1, "grader": "H1", "n_c": 53, "n_t": 40, "unit": "Q5_B"}, {"ceil_c": 0.0755, "ceil_t": 0.75, "floor_c": 0.0755, "floor_t": 0.025, "grader": "H1", "n_c": 53, "n_t": 40, "unit": "Q6_B"}, {"ceil_c": 0.3396, "ceil_t": 0.9, "floor_c": 0.0189, "floor_t": 0.05, "grader": "H1", "n_c": 53, "n_t": 40, "unit": "Q7_B"}, {"ceil_c": 0.4091, "ceil_t": 0.9464, "floor_c": 0.0227, "floor_t": 0.0, "grader": "H2", "n_c": 44, "n_t": 56, "unit": "Q1_A"}, {"ceil_c": 0.0227, "ceil_t": 0.25, "floor_c": 0.0455, "floor_t": 0.0, "grader": "H2", "n_c": 44, "n_t": 56, "unit": "Q2_A"}, {"ceil_c": 0.0, "ceil_t": 0.0, "floor_c": 0.1136, "floor_t": 0.0357, "grader": "H2", "n_c": 44, "n_t": 56, "unit": "Q3_A"}, {"ceil_c": 0.0, "ceil_t": 0.4464, "floor_c": 0.0227, "floor_t": 0.0179, "grader": "H2", "n_c": 44, "n_t": 56, "unit": "Q4_A"}, {"ceil_c": 0.9091, "ceil_t": 0.9286, "floor_c": 0.0455, "floor_t": 0.0536, "grader": "H2", "n_c": 44, "n_t": 56, "unit": "Q5_A"}, {"ceil_c": 0.0227, "ceil_t": 0.8036, "floor_c": 0.1591, "floor_t": 0.0179, "grader": "H2", "n_c": 44, "n_t": 56, "unit": "Q7_A"}, {"ceil_c": 0.0357, "ceil_t": 0.0, "floor_c": 0.4286, "floor_t": 0.0455, "grader": "H2", "n_c": 56, "n_t": 44, "unit": "Q1_B"}, {"ceil_c": 0.3571, "ceil_t": 0.9091, "floor_c": 0.0, "floor_t": 0.0227, "grader": "H2", "n_c": 56, "n_t": 44, "unit": "Q2_B"}, {"ceil_c": 0.5536, "ceil_t": 0.1136, "floor_c": 0.0179, "floor_t": 0.0, "grader": "H2", "n_c": 56, "n_t": 44, "unit": "Q3_B"}, {"ceil_c": 0.0, "ceil_t": 0.5909, "floor_c": 0.1071, "floor_t": 0.0227, "grader": "H2", "n_c": 56, "n_t": 44, "unit": "Q4_B"}, {"ceil_c": 0.2321, "ceil_t": 0.75, "floor_c": 0.6786, "floor_t": 0.1364, "grader": "H2", "n_c": 56, "n_t": 44, "unit": "Q5_B"}, {"ceil_c": 0.0, "ceil_t": 0.6136, "floor_c": 0.0714, "floor_t": 0.0227, "grader": "H2", "n_c": 56, "n_t": 44, "unit": "Q6_B"}, {"ceil_c": 0.0357, "ceil_t": 0.75, "floor_c": 0.0357, "floor_t": 0.0455, "grader": "H2", "n_c": 56, "n_t": 44, "unit": "Q7_B"}, {"ceil_c": 0.0, "ceil_t": 0.0, "floor_c": 0.0, "floor_t": 0.0, "grader": "H3", "n_c": 31, "n_t": 49, "unit": "Q6_A"}, {"ceil_c": 0.3636, "ceil_t": 0.9286, "floor_c": 0.0227, "floor_t": 0.0, "grader": "human_mean", "n_c": 44, "n_t": 56, "unit": "Q1_A"}, {"ceil_c": 0.0, "ceil_t": 0.0357, "floor_c": 0.0455, "floor_t": 0.0, "grader": "human_mean", "n_c": 44, "n_t": 56, "unit": "Q2_A"}, {"ceil_c": 0.0, "ceil_t": 0.0, "floor_c": 0.1136, "floor_t": 0.0357, "grader": "human_mean", "n_c": 44, "n_t": 56, "unit": "Q3_A"}, {"ceil_c": 0.0, "ceil_t": 0.4286, "floor_c": 0.0227, "floor_t": 0.0, "grader": "human_mean", "n_c": 44, "n_t": 56, "unit": "Q4_A"}, {"ceil_c": 0.9091, "ceil_t": 0.9286, "floor_c": 0.0227, "floor_t": 0.0536, "grader": "human_mean", "n_c": 44, "n_t": 56, "unit": "Q5_A"}, {"ceil_c": 0.0, "ceil_t": 0.0, "floor_c": 0.0, "floor_t": 0.0192, "grader": "human_mean", "n_c": 40, "n_t": 52, "unit": "Q6_A"}, {"ceil_c": 0.0227, "ceil_t": 0.7857, "floor_c": 0.1591, "floor_t": 0.0179, "grader": "human_mean", "n_c": 44, "n_t": 56, "unit": "Q7_A"}, {"ceil_c": 0.0357, "ceil_t": 0.0, "floor_c": 0.4286, "floor_t": 0.0227, "grader": "human_mean", "n_c": 56, "n_t": 44, "unit": "Q1_B"}, {"ceil_c": 0.3393, "ceil_t": 0.8864, "floor_c": 0.0, "floor_t": 0.0227, "grader": "human_mean", "n_c": 56, "n_t": 44, "unit": "Q2_B"}, {"ceil_c": 0.5536, "ceil_t": 0.1136, "floor_c": 0.0, "floor_t": 0.0, "grader": "human_mean", "n_c": 56, "n_t": 44, "unit": "Q3_B"}, {"ceil_c": 0.0, "ceil_t": 0.4318, "floor_c": 0.1071, "floor_t": 0.0227, "grader": "human_mean", "n_c": 56, "n_t": 44, "unit": "Q4_B"}, {"ceil_c": 0.2321, "ceil_t": 0.75, "floor_c": 0.6786, "floor_t": 0.1136, "grader": "human_mean", "n_c": 56, "n_t": 44, "unit": "Q5_B"}, {"ceil_c": 0.0, "ceil_t": 0.5, "floor_c": 0.0714, "floor_t": 0.0227, "grader": "human_mean", "n_c": 56, "n_t": 44, "unit": "Q6_B"}, {"ceil_c": 0.0357, "ceil_t": 0.7273, "floor_c": 0.0357, "floor_t": 0.0455, "grader": "human_mean", "n_c": 56, "n_t": 44, "unit": "Q7_B"}], "category": {"Q1_A": "rc", "Q1_B": "rc", "Q2_A": "nc", "Q2_B": "nc", "Q3_A": "rm", "Q3_B": "rm", "Q4_A": "nm", "Q4_B": "nm", "Q5_A": "a", "Q5_B": "a", "Q6_A": "lm", "Q6_B": "lm", "Q7_A": "ic", "Q7_B": "ic"}, "category_label": {"a": "Analytical", "ic": "Communication", "lm": "Leadership / management", "nc": "Non-routine cognitive", "nm": "Non-routine manual", "rc": "Routine cognitive", "rm": "Routine manual"}, "category_order": ["rc", "rm", "nc", "nm", "a", "lm", "ic"], "category_short": {"a": "Analytical", "ic": "Communic.", "lm": "Leadership", "nc": "Non-rout. cog.", "nm": "Non-rout. man.", "rc": "Routine cog.", "rm": "Routine man."}, "ecdf": {"Q1_A": {"AI": [[5.0, 6.0, 8.0, 10.0], [0.0357, 0.0536, 0.0714, 1.0]], "control": [[0.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0], [0.0227, 0.1591, 0.2045, 0.4318, 0.4545, 0.6364, 1.0]]}, "Q1_B": {"AI": [[0.0, 1.0, 2.0, 5.0, 6.0, 7.0, 7.5, 8.0, 9.0], [0.0227, 0.0455, 0.0682, 0.1364, 0.25, 0.3409, 0.3636, 0.9545, 1.0]], "control": [[0.0, 1.0, 2.0, 3.0, 3.5, 4.0, 4.5, 6.0, 7.0, 7.5, 8.0, 9.0, 10.0], [0.4286, 0.5714, 0.6429, 0.6786, 0.6964, 0.75, 0.7679, 0.8036, 0.8214, 0.8571, 0.9464, 0.9643, 1.0]]}, "Q2_A": {"AI": [[1.0, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 10.0], [0.0179, 0.0536, 0.0714, 0.0893, 0.1071, 0.1429, 0.1786, 0.1964, 0.3036, 0.4107, 0.5, 0.6964, 0.8929, 0.9643, 1.0]], "control": [[0.0, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.5], [0.0455, 0.0909, 0.1364, 0.1591, 0.25, 0.2727, 0.4091, 0.4773, 0.5455, 0.6818, 0.7955, 0.8636, 0.8864, 0.9545, 0.9773, 1.0]]}, "Q2_B": {"AI": [[0.0, 6.0, 7.0, 8.5, 10.0], [0.0227, 0.0455, 0.0909, 0.1136, 1.0]], "control": [[1.0, 2.0, 2.5, 3.0, 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 9.0, 10.0], [0.0179, 0.0893, 0.1071, 0.1964, 0.3036, 0.375, 0.4107, 0.5179, 0.5357, 0.5536, 0.5714, 0.6429, 0.6607, 1.0]]}, "Q3_A": {"AI": [[0.0, 3.5, 4.5, 4.75, 6.25, 7.0, 7.5, 7.75, 8.0, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5], [0.0357, 0.0536, 0.0714, 0.0893, 0.125, 0.1607, 0.1786, 0.1964, 0.3393, 0.4821, 0.7143, 0.875, 0.9286, 0.9821, 1.0]], "control": [[0.0, 7.0, 7.75, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5], [0.1136, 0.1364, 0.1591, 0.25, 0.5455, 0.6364, 0.8409, 0.9545, 1.0]]}, "Q3_B": {"AI": [[2.0, 3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 8.0, 10.0], [0.0227, 0.0455, 0.0909, 0.1818, 0.5227, 0.6364, 0.7045, 0.8409, 0.8636, 0.8864, 1.0]], "control": [[1.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 10.0], [0.0179, 0.0357, 0.0536, 0.0714, 0.1071, 0.1429, 0.3571, 0.375, 0.4286, 0.4464, 1.0]]}, "Q4_A": {"AI": [[4.0, 5.0, 5.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0], [0.0179, 0.0357, 0.0536, 0.0714, 0.1071, 0.1429, 0.1964, 0.3571, 0.5714, 1.0]], "control": [[0.0, 1.5, 2.0, 3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.5], [0.0227, 0.0455, 0.0682, 0.1591, 0.2727, 0.3636, 0.4318, 0.5682, 0.7273, 0.75, 0.7955, 0.8636, 0.9318, 0.9773, 1.0]]}, "Q4_B": {"AI": [[0.0, 0.5, 2.5, 4.0, 6.0, 6.5, 7.0, 8.0, 8.5, 9.0, 9.5, 10.0], [0.0227, 0.0455, 0.0682, 0.1136, 0.1364, 0.1591, 0.2045, 0.2727, 0.2955, 0.3636, 0.5682, 1.0]], "control": [[0.0, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 9.5], [0.1071, 0.125, 0.1607, 0.1964, 0.2321, 0.2679, 0.3393, 0.4643, 0.6429, 0.8214, 0.8929, 0.9107, 0.9286, 0.9464, 0.9643, 0.9821, 1.0]]}, "Q5_A": {"AI": [[0.0, 8.0, 10.0], [0.0536, 0.0714, 1.0]], "control": [[0.0, 5.0, 6.0, 8.0, 10.0], [0.0227, 0.0455, 0.0682, 0.0909, 1.0]]}, "Q5_B": {"AI": [[0.0, 2.5, 5.0, 7.5, 10.0], [0.1136, 0.1364, 0.2273, 0.25, 1.0]], "control": [[0.0, 5.0, 10.0], [0.6786, 0.7679, 1.0]]}, "Q6_A": {"AI": [[0.0, 1.5, 4.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5], [0.0192, 0.0385, 0.0577, 0.0769, 0.0962, 0.1154, 0.1346, 0.1731, 0.3077, 0.7692, 1.0]], "control": [[1.0, 1.5, 2.0, 2.5, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.5, 9.0], [0.175, 0.2, 0.225, 0.275, 0.3, 0.35, 0.45, 0.55, 0.625, 0.8, 0.85, 0.875, 0.9, 0.975, 1.0]]}, "Q6_B": {"AI": [[0.0, 3.5, 6.5, 8.0, 8.5, 9.0, 9.5, 10.0], [0.0227, 0.0455, 0.0909, 0.1591, 0.1818, 0.2045, 0.5, 1.0]], "control": [[0.0, 2.0, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0], [0.0714, 0.0893, 0.1071, 0.1429, 0.1607, 0.2321, 0.375, 0.4286, 0.5357, 0.6429, 0.8393, 0.9107, 0.9286, 0.9464, 1.0]]}, "Q7_A": {"AI": [[0.0, 7.5, 9.0, 9.5, 10.0], [0.0179, 0.0357, 0.0893, 0.2143, 1.0]], "control": [[0.0, 1.0, 3.0, 4.0, 4.5, 5.0, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0], [0.1591, 0.1818, 0.2045, 0.2273, 0.2955, 0.3182, 0.3636, 0.3864, 0.4545, 0.5227, 0.6818, 0.7727, 0.8864, 0.9773, 1.0]]}, "Q7_B": {"AI": [[0.0, 5.0, 8.0, 8.5, 9.0, 9.5, 10.0], [0.0455, 0.0682, 0.0909, 0.1136, 0.1591, 0.2727, 1.0]], "control": [[0.0, 1.0, 2.0, 2.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0], [0.0357, 0.0536, 0.0714, 0.0893, 0.125, 0.1964, 0.25, 0.2679, 0.3214, 0.3571, 0.4107, 0.4821, 0.5893, 0.8214, 0.9286, 0.9643, 1.0]]}}, "floors": [{"B": 200, "mean_abs_move": 4.6109, "mode": "grader", "n_workers": 99, "p90_abs_move": 11.0, "share_quartile_change": 0.1677, "spearman_mean": 0.967, "stat": "dca", "version": "raw"}, {"B": 200, "mean_abs_move": 15.9984, "mode": "task", "n_workers": 99, "p90_abs_move": 38.0, "share_quartile_change": 0.4833, "spearman_mean": 0.6824, "stat": "dca", "version": "raw"}, {"B": 200, "mean_abs_move": 16.6954, "mode": "joint", "n_workers": 99, "p90_abs_move": 38.0, "share_quartile_change": 0.5087, "spearman_mean": 0.6638, "stat": "dca", "version": "raw"}, {"B": 200, "mean_abs_move": 8.0869, "mode": "grader", "n_workers": 99, "p90_abs_move": 19.0, "share_quartile_change": 0.2707, "spearman_mean": 0.9109, "stat": "dca", "version": "ns"}, {"B": 200, "mean_abs_move": 17.0252, "mode": "task", "n_workers": 99, "p90_abs_move": 41.0, "share_quartile_change": 0.4981, "spearman_mean": 0.6421, "stat": "dca", "version": "ns"}, {"B": 200, "mean_abs_move": 18.9452, "mode": "joint", "n_workers": 99, "p90_abs_move": 44.0, "share_quartile_change": 0.5402, "spearman_mean": 0.5733, "stat": "dca", "version": "ns"}], "grader_label": {"H1": "H1", "H2": "H2", "H3": "H3 (reconstructed, Q6_A only)", "ai_mean": "AI mean", "all_mean": "All-grader mean", "human_mean": "Human mean (primary)"}, "pools": [{"label": "Routine cognitive (pooled twins)", "twins": ["Q1_A", "Q1_B"], "unit": "pool_rc"}, {"label": "Routine manual (pooled twins)", "twins": ["Q3_A", "Q3_B"], "unit": "pool_rm"}, {"label": "Non-routine cognitive (pooled twins)", "twins": ["Q2_A", "Q2_B"], "unit": "pool_nc"}, {"label": "Non-routine manual (pooled twins)", "twins": ["Q4_A", "Q4_B"], "unit": "pool_nm"}, {"label": "Analytical (pooled twins)", "twins": ["Q5_A", "Q5_B"], "unit": "pool_a"}, {"label": "Leadership / management (pooled twins)", "twins": ["Q6_A", "Q6_B"], "unit": "pool_lm"}, {"label": "Communication (pooled twins)", "twins": ["Q7_A", "Q7_B"], "unit": "pool_ic"}], "tasks": ["Q1_A", "Q2_A", "Q3_A", "Q4_A", "Q5_A", "Q6_A", "Q7_A", "Q1_B", "Q2_B", "Q3_B", "Q4_B", "Q5_B", "Q6_B", "Q7_B"]};</script>
+<script>
+const B = P.bounds, c0 = D.colors;
+const byCat = s => P.category_order.map(c => P.tasks.filter(t => P.category[t] === c)[s]);
+const order = []; byCat(0).forEach((t, i) => { order.push(t); order.push(byCat(1)[i]); });
+const row = u => B.find(r => r.unit === u);
+(function () {
+  const big = B.filter(r => Math.max(r.floor_t, r.floor_c, r.ceil_t, r.ceil_c) > 0.4).length;
+  const clean = B.filter(r => Math.max(r.floor_t, r.floor_c, r.ceil_t, r.ceil_c) < 0.12).map(r => r.unit);
+  document.getElementById('c1').innerHTML =
+    `On ${big} of ${B.length} tasks more than 40% of one arm scores exactly 0 or exactly 10. Mostly it is treated workers at the ` +
+    `maximum, but on two tasks it is the control arm. Only ${clean.length} tasks (${clean.join(', ')}) have no pile above 12% in either arm. ` +
+    `<span class="fid">F-002</span> <span class="fid">F-027</span>`;
+  const f = k => P.floors.find(r => r.version === 'ns' && r.mode === k);
+  document.getElementById('c3').innerHTML =
+    `Two rankings of the same workers, built from the same answers, correlate at only ${D.f(f('joint').spearman_mean, 2)}; ` +
+    `a worker moves ${D.f(f('joint').mean_abs_move, 0)} places out of ${f('joint').n_workers} on average, and ` +
+    `${D.pct(f('joint').share_quartile_change)} change quartile. Grader disagreement alone accounts for little of this ` +
+    `(${D.f(f('grader').spearman_mean, 2)}); having a single task per category accounts for most. <span class="fid">F-006</span>`;
+})();
+function bars() {
+  const c = c0(), tr = [];
+  const lay = D.layout({ grid: { rows: 2, columns: 1, pattern: 'independent', ygap: 0.34 }, height: 560, showlegend: false, barmode: 'group',
+    annotations: [], margin: { l: 56, r: 16, t: 36, b: 40 } });
+  [['floor', 'Share scoring exactly 0'], ['ceil', 'Share scoring exactly 10']].forEach(([k, ttl], i) => {
+    const a = D.cell(i);
+    [['c', 'Control', c.ctrl], ['t', 'AI', c.ai]].forEach(([s, name, col]) => tr.push({ type: 'bar', xaxis: a.x, yaxis: a.y, x: order,
+      y: order.map(u => row(u)[k + '_' + s]), width: 0.3, marker: { color: col }, hovertemplate: name + ': %{y:.0%}<extra>%{x}</extra>' }));
+    lay[a.xa] = D.axis({ showgrid: false }); lay[a.ya] = D.axis({ range: [0, 1.02], tickformat: '.0%' });
+    lay.annotations.push(D.title(i, '<b>' + ttl + '</b>'));
+  });
+  D.plot('bars', tr, lay);
+}
+function stack() {
+  const c = c0(), x = [], f = [], m = [], ce = [];
+  order.forEach(u => [['c', 'control'], ['t', 'AI']].forEach(([s, n]) => { const r = row(u);
+    x.push(u + ' · ' + n); f.push(r['floor_' + s]); ce.push(r['ceil_' + s]); m.push(1 - r['floor_' + s] - r['ceil_' + s]); }));
+  const mk = (y, name, col) => ({ type: 'bar', orientation: 'h', y: x, x: y, name: name, marker: { color: col, line: { color: c.surface, width: 2 } },
+    hovertemplate: name + ': %{x:.0%}<extra>%{y}</extra>' });
+  D.plot('stack', [mk(f, 'Exactly 0', c.fourth), mk(m, 'Between', c.axis), mk(ce, 'Exactly 10', c.third)],
+    D.layout({ barmode: 'stack', showlegend: false, height: 760, bargap: 0.3, barcornerradius: 0, margin: { l: 10, r: 20, t: 10, b: 40 },
+      xaxis: D.axis({ range: [0, 1], tickformat: '.0%', title: { text: 'Share of the arm' } }),
+      yaxis: D.axis({ autorange: 'reversed', showgrid: false, showline: false, tickfont: { color: c.ink, size: 11 } }) }));
+}
+function twins() {
+  const c = c0(), cats = P.category_order, lab = cats.map(k => P.category_label[k]);
+  const a = byCat(0).map(row), b = byCat(1).map(row), tr = [];
+  cats.forEach((k, i) => tr.push({ type: 'scatter', mode: 'lines', x: [a[i].mean_c, b[i].mean_c], y: [lab[i], lab[i]],
+    line: { color: c.axis, width: 2 }, hoverinfo: 'skip' }));
+  [[a, 'Set A', c.third], [b, 'Set B', c.fourth]].forEach(([r, name, col]) => tr.push({ type: 'scatter', mode: 'markers', x: r.map(z => z.mean_c), y: lab,
+    marker: { color: col, size: 11, line: { color: c.surface, width: 2 } }, customdata: r.map(z => [z.unit, z.n_c]),
+    hovertemplate: '<b>%{customdata[0]}</b> control mean %{x:.2f} (%{customdata[1]} workers)<extra></extra>' }));
+  D.plot('twins', tr, D.layout({ showlegend: false, height: 330, margin: { l: 10, r: 24, t: 10, b: 46 },
+    xaxis: D.axis({ range: [0, 10], title: { text: 'Mean score without AI (rubric points)' } }),
+    yaxis: D.axis({ autorange: 'reversed', showgrid: false, showline: false, tickfont: { color: c.ink, size: 12 } }) }));
+}
+const modeLab = { grader: 'Re-draw the grader only', task: 'Re-draw the task of each pair only', joint: 'Re-draw both' };
+function floors() {
+  const c = c0(), r = P.floors.filter(x => x.version === 'ns');
+  D.plot('floors', [{ type: 'bar', orientation: 'h', y: r.map(x => modeLab[x.mode]), x: r.map(x => x.spearman_mean), width: 0.32, marker: { color: c.ai },
+    text: r.map(x => D.f(x.spearman_mean, 2)), textposition: 'outside', textfont: { color: c.ink, size: 12 }, cliponaxis: false, constraintext: 'none',
+    hovertemplate: '%{y}: rank correlation %{x:.3f}<extra></extra>' }],
+    D.layout({ showlegend: false, height: 230, margin: { l: 10, r: 30, t: 10, b: 46 },
+      xaxis: D.axis({ range: [0, 1], title: { text: 'Rank correlation between two replicate rankings (1 = no measurement noise)' } }),
+      yaxis: D.axis({ autorange: 'reversed', showgrid: false, showline: false, tickfont: { color: c.ink, size: 12 } }) }));
+}
+D.onRender(() => { bars(); stack(); twins(); floors();
+  D.ecdfGrid('ecdf', P.ecdf, byCat(0).concat(byCat(1)), Object.fromEntries(P.tasks.map(t => [t, P.category_short[P.category[t]]]))); });
+D.table('tb', [{ label: 'Task', k: 'unit' }, { label: 'Category', fmt: r => P.category_label[r.category] },
+  { label: 'n: AI / control', num: true, fmt: r => r.n_t + ' / ' + r.n_c },
+  { label: 'Treated at 0', num: true, fmt: r => D.pct(r.floor_t) }, { label: 'Treated at 10', num: true, fmt: r => D.pct(r.ceil_t) },
+  { label: 'Control at 0', num: true, fmt: r => D.pct(r.floor_c) }, { label: 'Control at 10', num: true, fmt: r => D.pct(r.ceil_c) }], B);
+(function () {
+  const g = (u, gr) => P.by_grader.find(r => r.unit === u && r.grader === gr);
+  document.getElementById('cg').textContent =
+    `On Q6_A, ${D.pct(g('Q6_A', 'H1').ceil_t)} of treated workers score 10 under the first grader alone and ` +
+    `${D.pct(g('Q6_A', 'human_mean').ceil_t)} on the mean, because the reconstructed third grader never awards 10; ` +
+    `on Q4_A, ${D.pct(g('Q4_A', 'H1').ceil_t)} under H1 against ${D.pct(g('Q4_A', 'human_mean').ceil_t)} on the mean.`;
+})();
+const GORD = ['human_mean', 'H1', 'H2', 'H3'];
+D.table('tg', [{ label: 'Task', k: 'unit' }, { label: 'Grader', fmt: r => P.grader_label[r.grader] || r.grader },
+  { label: 'n: AI / control', num: true, fmt: r => r.n_t + ' / ' + r.n_c },
+  { label: 'Treated at 0', num: true, fmt: r => D.pct(r.floor_t) }, { label: 'Treated at 10', num: true, fmt: r => D.pct(r.ceil_t) },
+  { label: 'Control at 0', num: true, fmt: r => D.pct(r.floor_c) }, { label: 'Control at 10', num: true, fmt: r => D.pct(r.ceil_c) }],
+  P.by_grader.slice().sort((a, b) => P.tasks.indexOf(a.unit) - P.tasks.indexOf(b.unit) || GORD.indexOf(a.grader) - GORD.indexOf(b.grader)),
+  r => r.grader === 'human_mean' ? 'primary' : '');
+D.table('tt', [{ label: 'Category', fmt: r => P.category_label[r.k] },
+  { label: 'Set A task: control mean (SD)', num: true, fmt: r => r.a.unit + ': ' + D.f(r.a.mean_c, 2) + ' (' + D.f(r.a.sd_c, 2) + ')' },
+  { label: 'Set B task: control mean (SD)', num: true, fmt: r => r.b.unit + ': ' + D.f(r.b.mean_c, 2) + ' (' + D.f(r.b.sd_c, 2) + ')' }],
+  P.category_order.map((k, i) => ({ k: k, a: row(byCat(0)[i]), b: row(byCat(1)[i]) })));
+D.table('tf', [{ label: 'Score scale', fmt: r => r.version === 'ns' ? 'Normalised' : 'Rubric points' }, { label: 'What is re-drawn', fmt: r => modeLab[r.mode] },
+  { label: 'Rank correlation', num: true, fmt: r => D.f(r.spearman_mean, 3) }, { label: 'Mean places moved', num: true, fmt: r => D.f(r.mean_abs_move, 1) },
+  { label: '90th percentile of places moved', num: true, fmt: r => D.f(r.p90_abs_move, 0) },
+  { label: 'Share changing quartile', num: true, fmt: r => D.pct(r.share_quartile_change) }], P.floors);
+</script>
+<script>D.start();</script>
+</body>
+</html>

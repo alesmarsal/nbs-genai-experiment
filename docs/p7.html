@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beliefs and experience — Generative AI at a central bank</title>
+<link rel="stylesheet" href="static/dash.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="static/dash.js"></script>
+</head>
+<body>
+<div class="wip" role="note">⚠ Work in progress — results under revision, not for citation</div>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+  <div class="brand">Generative AI at a central bank<small>Field experiment — working results</small></div>
+<div class="group">Story</div>  <a href="index.html" class="">Overview</a>
+  <a href="p0.html" class="">Data map</a>
+  <a href="grades.html" class="">Grade distributions</a>
+  <a href="p1.html" class="">The ruler</a>
+  <a href="p2.html" class="">Mean effects</a>
+  <a href="p3.html" class="">Distribution</a>
+  <a href="p4.html" class="">Worker margin</a>
+  <a href="p5.html" class="">Tasks and domains</a>
+  <a href="p6.html" class="">Mechanism pair</a>
+  <a href="p7.html" class="on">Beliefs and experience</a>
+<div class="group">Reference</div>  <a href="methods.html" class="">Methods</a>
+  <a href="changelog.html" class="">Changelog</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Beliefs and experience</h1>
+<span class="pill ok">✓ checks pass</span><span class="pill explore">Exploratory</span>  </header>
+<div class="note explore"><b>Exploratory.</b> Nothing on this page is recorded in the results ledger as a finding.
+Regressions on the two surveys taken on the day of the experiment exist in the archived 2024 do-file but were not
+reported in the published paper. Response differs between the arms, and no test was planned.</div>
+<p class="lede">What workers said about generative AI at three points: in a survey about a month before the
+experiment, on the day just before the tasks (t2), and on the same day right after them (t3) — split by which task
+set they did with AI. Only the last point comes after any work with the assistant. Because the split was random, the
+two groups should look alike at the first two points; a gap at the last could reflect which tasks a worker happened
+to try with AI — or who answered.</p>
+<div class="card">
+  <h2>First: who answered</h2>
+  <p class="claim" id="c1"></p>
+  <div class="legend-row"><span class="key"><i class="sw third"></i>AI on set A</span><span class="key"><i class="sw fourth"></i>AI on set B</span></div>
+  <div id="att" class="plot short"></div>
+  <details class="tv" open><summary>Table view</summary><div id="ta"></div></details>
+  <p class="source">A survey counts as answered when the worker gave the expected-productivity answer. The same rule
+  is used at all three points.</p>
+</div>
+<div class="card">
+  <h2>Before the tasks: do the two arms differ, and does the answer depend on the source?</h2>
+  <p class="claim" id="cgap"></p>
+  <div id="tg"></div>
+  <p class="source">Gap: mean answer of the arm with AI on set A minus the arm with AI on set B, on the two items
+  asked just before the tasks (t2). Assignment was random and no task had been done, so a gap here is chance or a
+  difference in who has an answer on file. The same survey is read from two sources: the instrument files (primary)
+  and the original data file (robustness). Source: <code>dash/belief_gaps</code>. <span class="fid">F-039</span></p>
+  <div class="note" id="wh" hidden></div>
+</div>
+<div class="card">
+  <h2>Beliefs over time</h2>
+  <div class="controls"><label>Survey item<select id="item"></select></label></div>
+  <div class="legend-row"><span class="key"><i class="sw third"></i>AI on set A</span><span class="key"><i class="sw fourth"></i>AI on set B</span></div>
+  <div id="bel" class="plot short"></div>
+  <p class="source" id="belnote"></p>
+  <details class="tv" open><summary>Table view: this item</summary><div id="tb"></div></details>
+</div>
+<div class="card">
+  <h2>Experience with the assistant, from the post-experiment survey (t3)</h2>
+  <div class="legend-row"><span class="key"><i class="sw third"></i>AI on set A</span><span class="key"><i class="sw fourth"></i>AI on set B</span></div>
+  <div id="exp" class="plot"></div>
+  <p class="source">Agreement on a 1–7 scale; dots are means, bars ±1 standard error. Source:
+  <code>dash/beliefs</code>, <code>dash/attrition</code>, from <code>p4_04_panel_tables.py</code>.</p>
+  <details class="tv"><summary>Table view: all items</summary><div id="tall"></div></details>
+  <div class="caveats">Caveats
+    <ul>
+      <li>The pre-task (t2) and post-experiment (t3) surveys were filled in on the same day, before and after the
+      tasks. A change from t2 to t3 is an immediate, same-day update, not a lasting change in belief. There is no
+      later follow-up survey.</li>
+      <li>The t2 point is measured before any task, so a gap between the arms there cannot be an effect of the
+      assistant.</li>
+      <li>Fewer answers are on file for the arm that had AI on set B at both same-day points. A difference between
+      arms may be a difference in who answered.</li>
+      <li id="csrc"></li>
+      <li>The expected-productivity item is a percentage typed freely; a few very large answers move the mean.
+      The table gives the median as well.</li>
+      <li>Many items, no pre-specified hypothesis: some gaps will look notable by chance.</li>
+    </ul>
+  </div>
+</div>
+  <footer class="page">
+    Built 2026-12-09 · analysis commit <code>a95928f</code> ·
+Work in progress — results under revision, not for citation  </footer>
+</main>
+</div>
+<script>const P = {"attrition": [{"arm": "AI on set A", "n_arm": 56, "n_original": null, "n_responded": 56, "share": 1.0, "wave": "pre"}, {"arm": "AI on set B", "n_arm": 45, "n_original": null, "n_responded": 44, "share": 0.9778, "wave": "pre"}, {"arm": "AI on set A", "n_arm": 56, "n_original": 52.0, "n_responded": 55, "share": 0.9821, "wave": "t2"}, {"arm": "AI on set B", "n_arm": 45, "n_original": 36.0, "n_responded": 40, "share": 0.8889, "wave": "t2"}, {"arm": "AI on set A", "n_arm": 56, "n_original": null, "n_responded": 45, "share": 0.8036, "wave": "t3"}, {"arm": "AI on set B", "n_arm": 45, "n_original": null, "n_responded": 30, "share": 0.6667, "wave": "t3"}], "beliefs": [{"arm": "AI on set A", "item": "belief_productive", "kind": "belief", "label": "Expected change in own productivity from working with an LLM (%)", "max": 100.0, "mean": 17.875, "median": 10.0, "min": -5.0, "n": 56, "role": "primary", "se": 2.2157, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "belief_productive", "kind": "belief", "label": "Expected change in own productivity from working with an LLM (%)", "max": 50.0, "mean": 16.9318, "median": 15.0, "min": -5.0, "n": 44, "role": "primary", "se": 1.6436, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "belief_productive", "kind": "belief", "label": "Expected change in own productivity from working with an LLM (%)", "max": 100.0, "mean": 18.4982, "median": 10.0, "min": 1.0, "n": 55, "role": "primary", "se": 2.2791, "source": "instrument files", "wave": "t2", "withheld": false}, {"arm": "AI on set B", "item": "belief_productive", "kind": "belief", "label": "Expected change in own productivity from working with an LLM (%)", "max": 50.0, "mean": 16.65, "median": 15.0, "min": -5.0, "n": 40, "role": "primary", "se": 1.7876, "source": "instrument files", "wave": "t2", "withheld": false}, {"arm": "AI on set A", "item": "belief_productive", "kind": "belief", "label": "Expected change in own productivity from working with an LLM (%)", "max": null, "mean": null, "median": null, "min": null, "n": 52, "role": "robustness", "se": null, "source": "original data file", "wave": "t2", "withheld": true}, {"arm": "AI on set B", "item": "belief_productive", "kind": "belief", "label": "Expected change in own productivity from working with an LLM (%)", "max": null, "mean": null, "median": null, "min": null, "n": 36, "role": "robustness", "se": null, "source": "original data file", "wave": "t2", "withheld": true}, {"arm": "AI on set A", "item": "belief_productive", "kind": "belief", "label": "Expected change in own productivity from working with an LLM (%)", "max": 200.0, "mean": 27.1633, "median": 20.0, "min": -10.0, "n": 45, "role": "primary", "se": 4.8962, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "belief_productive", "kind": "belief", "label": "Expected change in own productivity from working with an LLM (%)", "max": 40.0, "mean": 18.2333, "median": 15.0, "min": 5.0, "n": 30, "role": "primary", "se": 1.9551, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "usedLLM_any", "kind": "belief", "label": "Has used an LLM", "max": 1.0, "mean": 0.7679, "median": 1.0, "min": 0.0, "n": 56, "role": "primary", "se": 0.0569, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "usedLLM_any", "kind": "belief", "label": "Has used an LLM", "max": 1.0, "mean": 0.6818, "median": 1.0, "min": 0.0, "n": 44, "role": "primary", "se": 0.071, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "usedLLM_any", "kind": "belief", "label": "Has used an LLM", "max": 1.0, "mean": 0.7963, "median": 1.0, "min": 0.0, "n": 54, "role": "primary", "se": 0.0553, "source": "instrument files", "wave": "t2", "withheld": false}, {"arm": "AI on set B", "item": "usedLLM_any", "kind": "belief", "label": "Has used an LLM", "max": 1.0, "mean": 0.7381, "median": 1.0, "min": 0.0, "n": 42, "role": "primary", "se": 0.0687, "source": "instrument files", "wave": "t2", "withheld": false}, {"arm": "AI on set A", "item": "usedLLM_any", "kind": "belief", "label": "Has used an LLM", "max": null, "mean": null, "median": null, "min": null, "n": 52, "role": "robustness", "se": null, "source": "original data file", "wave": "t2", "withheld": true}, {"arm": "AI on set B", "item": "usedLLM_any", "kind": "belief", "label": "Has used an LLM", "max": null, "mean": null, "median": null, "min": null, "n": 38, "role": "robustness", "se": null, "source": "original data file", "wave": "t2", "withheld": true}, {"arm": "AI on set A", "item": "llm_complementlabor", "kind": "belief", "label": "Generative AI will complement labour, not replace it", "max": 7.0, "mean": 5.2143, "median": 6.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.2203, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_complementlabor", "kind": "belief", "label": "Generative AI will complement labour, not replace it", "max": 7.0, "mean": 5.5682, "median": 6.0, "min": 2.0, "n": 44, "role": "primary", "se": 0.1962, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_complementlabor", "kind": "belief", "label": "Generative AI will complement labour, not replace it", "max": 7.0, "mean": 5.4878, "median": 6.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.232, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_complementlabor", "kind": "belief", "label": "Generative AI will complement labour, not replace it", "max": 7.0, "mean": 5.4138, "median": 6.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2999, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_massunemp", "kind": "belief", "label": "Generative AI will cause mass unemployment", "max": 6.0, "mean": 2.375, "median": 2.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.1623, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_massunemp", "kind": "belief", "label": "Generative AI will cause mass unemployment", "max": 6.0, "mean": 2.6136, "median": 2.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.2062, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_massunemp", "kind": "belief", "label": "Generative AI will cause mass unemployment", "max": 7.0, "mean": 2.9024, "median": 2.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.2285, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_massunemp", "kind": "belief", "label": "Generative AI will cause mass unemployment", "max": 6.0, "mean": 2.7931, "median": 2.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2549, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_myjobrisk", "kind": "belief", "label": "I worry my job is at risk of automation", "max": 5.0, "mean": 2.3036, "median": 2.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.165, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_myjobrisk", "kind": "belief", "label": "I worry my job is at risk of automation", "max": 5.0, "mean": 2.1818, "median": 2.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.1634, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_myjobrisk", "kind": "belief", "label": "I worry my job is at risk of automation", "max": 5.0, "mean": 2.5854, "median": 2.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.2005, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_myjobrisk", "kind": "belief", "label": "I worry my job is at risk of automation", "max": 7.0, "mean": 2.5862, "median": 2.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.283, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_llmautonomy", "kind": "belief", "label": "LLMs will reduce my autonomy at work", "max": 6.0, "mean": 2.3214, "median": 2.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.1421, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_llmautonomy", "kind": "belief", "label": "LLMs will reduce my autonomy at work", "max": 5.0, "mean": 2.3409, "median": 2.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.1557, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_llmautonomy", "kind": "belief", "label": "LLMs will reduce my autonomy at work", "max": 7.0, "mean": 2.7805, "median": 2.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.211, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_llmautonomy", "kind": "belief", "label": "LLMs will reduce my autonomy at work", "max": 5.0, "mean": 2.8276, "median": 3.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2384, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_llmmonitoring", "kind": "belief", "label": "LLMs will increase workplace monitoring", "max": 6.0, "mean": 3.4286, "median": 4.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.2084, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_llmmonitoring", "kind": "belief", "label": "LLMs will increase workplace monitoring", "max": 6.0, "mean": 3.5909, "median": 4.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.2587, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_llmmonitoring", "kind": "belief", "label": "LLMs will increase workplace monitoring", "max": 7.0, "mean": 3.6098, "median": 3.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.2287, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_llmmonitoring", "kind": "belief", "label": "LLMs will increase workplace monitoring", "max": 7.0, "mean": 4.0345, "median": 4.0, "min": 2.0, "n": 29, "role": "primary", "se": 0.2456, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_coworkerneg", "kind": "belief", "label": "Co-workers would judge my work negatively if I used an LLM", "max": 6.0, "mean": 2.8929, "median": 2.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.185, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_coworkerneg", "kind": "belief", "label": "Co-workers would judge my work negatively if I used an LLM", "max": 7.0, "mean": 2.7727, "median": 2.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.2153, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_coworkerneg", "kind": "belief", "label": "Co-workers would judge my work negatively if I used an LLM", "max": 7.0, "mean": 2.8537, "median": 2.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.2408, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_coworkerneg", "kind": "belief", "label": "Co-workers would judge my work negatively if I used an LLM", "max": 7.0, "mean": 3.0345, "median": 3.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2872, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_coworkerdontknow", "kind": "belief", "label": "I would not want co-workers to know I used an LLM", "max": 6.0, "mean": 2.2857, "median": 2.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.1544, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_coworkerdontknow", "kind": "belief", "label": "I would not want co-workers to know I used an LLM", "max": 7.0, "mean": 2.25, "median": 2.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.1814, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_coworkerdontknow", "kind": "belief", "label": "I would not want co-workers to know I used an LLM", "max": 5.0, "mean": 2.439, "median": 2.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.1882, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_coworkerdontknow", "kind": "belief", "label": "I would not want co-workers to know I used an LLM", "max": 7.0, "mean": 2.7586, "median": 2.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2562, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_judgecoworker", "kind": "belief", "label": "I would view a co-worker less favourably for using an LLM", "max": 6.0, "mean": 1.9464, "median": 2.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.1428, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_judgecoworker", "kind": "belief", "label": "I would view a co-worker less favourably for using an LLM", "max": 7.0, "mean": 1.9545, "median": 2.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.1591, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_judgecoworker", "kind": "belief", "label": "I would view a co-worker less favourably for using an LLM", "max": 5.0, "mean": 2.122, "median": 2.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.1981, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_judgecoworker", "kind": "belief", "label": "I would view a co-worker less favourably for using an LLM", "max": 7.0, "mean": 2.3448, "median": 2.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2394, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_llm_shyquestion", "kind": "belief", "label": "I ask LLMs questions I would be shy to ask at work", "max": 7.0, "mean": 3.0357, "median": 2.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.2131, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_llm_shyquestion", "kind": "belief", "label": "I ask LLMs questions I would be shy to ask at work", "max": 6.0, "mean": 2.8409, "median": 2.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.2298, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_llm_shyquestion", "kind": "belief", "label": "I ask LLMs questions I would be shy to ask at work", "max": 7.0, "mean": 3.2439, "median": 3.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.2723, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_llm_shyquestion", "kind": "belief", "label": "I ask LLMs questions I would be shy to ask at work", "max": 6.0, "mean": 3.069, "median": 3.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2933, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_comfortmanager", "kind": "belief", "label": "Comfortable with my manager knowing I used an LLM", "max": 7.0, "mean": 6.125, "median": 6.0, "min": 2.0, "n": 56, "role": "primary", "se": 0.1113, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_comfortmanager", "kind": "belief", "label": "Comfortable with my manager knowing I used an LLM", "max": 7.0, "mean": 5.7727, "median": 6.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.1685, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_comfortmanager", "kind": "belief", "label": "Comfortable with my manager knowing I used an LLM", "max": 7.0, "mean": 5.3171, "median": 6.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.2108, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_comfortmanager", "kind": "belief", "label": "Comfortable with my manager knowing I used an LLM", "max": 7.0, "mean": 5.0, "median": 5.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2807, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "llm_llmtrust", "kind": "belief", "label": "I do not trust LLMs", "max": 6.0, "mean": 3.0893, "median": 3.0, "min": 1.0, "n": 56, "role": "primary", "se": 0.186, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set B", "item": "llm_llmtrust", "kind": "belief", "label": "I do not trust LLMs", "max": 6.0, "mean": 3.2273, "median": 3.0, "min": 1.0, "n": 44, "role": "primary", "se": 0.2053, "source": "pre-experiment survey", "wave": "pre", "withheld": false}, {"arm": "AI on set A", "item": "llm_llmtrust", "kind": "belief", "label": "I do not trust LLMs", "max": 7.0, "mean": 2.9756, "median": 3.0, "min": 1.0, "n": 41, "role": "primary", "se": 0.2194, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "llm_llmtrust", "kind": "belief", "label": "I do not trust LLMs", "max": 6.0, "mean": 3.0, "median": 3.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.2219, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "chatgpt_productive", "kind": "experience", "label": "With ChatGPT I was more productive", "max": 7.0, "mean": 5.8372, "median": 6.0, "min": 1.0, "n": 43, "role": "primary", "se": 0.2375, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "chatgpt_productive", "kind": "experience", "label": "With ChatGPT I was more productive", "max": 7.0, "mean": 5.8966, "median": 6.0, "min": 4.0, "n": 29, "role": "primary", "se": 0.2126, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "chatgpt_usealltasks", "kind": "experience", "label": "Used ChatGPT on every task I could", "max": 7.0, "mean": 5.7209, "median": 7.0, "min": 1.0, "n": 43, "role": "primary", "se": 0.271, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "chatgpt_usealltasks", "kind": "experience", "label": "Used ChatGPT on every task I could", "max": 7.0, "mean": 5.8276, "median": 6.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.3332, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "chatgpt_followup", "kind": "experience", "label": "Asked ChatGPT follow-up questions", "max": 7.0, "mean": 5.186, "median": 6.0, "min": 2.0, "n": 43, "role": "primary", "se": 0.2626, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "chatgpt_followup", "kind": "experience", "label": "Asked ChatGPT follow-up questions", "max": 7.0, "mean": 5.0, "median": 6.0, "min": 2.0, "n": 29, "role": "primary", "se": 0.2936, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "chatgpt_nothelpful", "kind": "experience", "label": "On some tasks ChatGPT was not helpful", "max": 7.0, "mean": 3.6977, "median": 3.0, "min": 1.0, "n": 43, "role": "primary", "se": 0.3386, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "chatgpt_nothelpful", "kind": "experience", "label": "On some tasks ChatGPT was not helpful", "max": 7.0, "mean": 3.5517, "median": 3.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.353, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set A", "item": "chatgpt_nouse", "kind": "experience", "label": "Did not use ChatGPT at all", "max": 7.0, "mean": 2.0698, "median": 1.0, "min": 1.0, "n": 43, "role": "primary", "se": 0.2831, "source": "post-experiment survey", "wave": "t3", "withheld": false}, {"arm": "AI on set B", "item": "chatgpt_nouse", "kind": "experience", "label": "Did not use ChatGPT at all", "max": 7.0, "mean": 1.7931, "median": 1.0, "min": 1.0, "n": 29, "role": "primary", "se": 0.291, "source": "post-experiment survey", "wave": "t3", "withheld": false}], "gaps": [{"gap": 1.8482, "item": "belief_productive", "label": "Expected change in own productivity from working with an LLM (%)", "n_A": 55, "n_B": 40, "role": "primary", "se": 2.8965, "source": "instrument files", "wave": "t2"}, {"gap": 3.0739, "item": "belief_productive", "label": "Expected change in own productivity from working with an LLM (%)", "n_A": 52, "n_B": 36, "role": "robustness", "se": 3.0781, "source": "original data file", "wave": "t2"}, {"gap": 0.0582, "item": "usedLLM_any", "label": "Has used an LLM", "n_A": 54, "n_B": 42, "role": "primary", "se": 0.0882, "source": "instrument files", "wave": "t2"}, {"gap": -0.001, "item": "usedLLM_any", "label": "Has used an LLM", "n_A": 52, "n_B": 38, "role": "robustness", "se": 0.0881, "source": "original data file", "wave": "t2"}], "rules": [{"n": 1, "reason": "the robustness source holds 2 to 4 answers fewer per arm than the primary one; its arm means, set against the primary source\u0027s, would give the mean answer of the few workers in between", "rule": "second-source", "tables": ["beliefs"]}], "t2_sources": {"corr": 0.9887, "max_gap": 15.0, "min_gap": 15.0, "n_both": 87, "n_differ": 2.0, "n_equal": 85, "wave": "t2"}};</script>
+<script>
+const ARMS = ['AI on set A', 'AI on set B'], WAVES = ['pre', 't2', 't3'];
+const WLAB = { pre: 'Pre-experiment (about a month before)', t2: 'Pre-task (t2, same day)', t3: 'Post-experiment (t3, same day)' };
+const WTICK = { pre: 'Pre-experiment<br>(about a month before)', t2: 'Pre-task<br>(t2, same day)', t3: 'Post-experiment<br>(t3, same day)' };
+const armCol = c => ({ 'AI on set A': c.third, 'AI on set B': c.fourth });
+const att = (w, a) => P.attrition.find(r => r.wave === w && r.arm === a);
+const preN = ARMS.reduce((a, x) => a + att('pre', x).n_responded, 0), preOf = ARMS.reduce((a, x) => a + att('pre', x).n_arm, 0);
+document.getElementById('c1').innerHTML =
+  `${preN} of the ${preOf} workers gave a productivity answer in the pre-experiment survey. The pre-task question (t2), read from the instrument files, was answered by ` +
+  `${D.pct(att('t2', ARMS[0]).share)} of the arm with AI on set A and ${D.pct(att('t2', ARMS[1]).share)} of the arm with AI on set B; ` +
+  `the original data file holds fewer of these answers (${att('t2', ARMS[0]).n_original} of ${att('t2', ARMS[0]).n_arm} and ` +
+  `${att('t2', ARMS[1]).n_original} of ${att('t2', ARMS[1]).n_arm}). ` +
+  `The post-experiment survey (t3), on the same day, was answered by ${D.pct(att('t3', ARMS[0]).share)} and ${D.pct(att('t3', ARMS[1]).share)}.`;
+const S2 = P.t2_sources, nT2 = w => P.attrition.filter(r => r.wave === 't2').reduce((s, r) => s + r[w], 0);
+document.getElementById('csrc').textContent =
+  `The t2 answers are read from the instrument files (${nT2('n_responded')} answers). The original data file holds ${nT2('n_original')} answers ` +
+  `and is the robustness source. Of the ${S2.n_both} workers with an answer in both sources, ${S2.n_differ} have different answers` +
+  (S2.n_differ ? `, each by ${S2.min_gap === S2.max_gap ? D.f(S2.max_gap, 0) : D.f(S2.min_gap, 0) + ' to ' + D.f(S2.max_gap, 0)} percentage points; the instrument file is used.` : '.');
+function attrition() {
+  const c = D.colors(), col = armCol(c);
+  D.plot('att', ARMS.map(a => ({ type: 'bar', name: a, x: WAVES.map(w => WTICK[w]), y: WAVES.map(w => att(w, a).share), width: 0.26, marker: { color: col[a] },
+    text: WAVES.map(w => D.pct(att(w, a).share)), textposition: 'outside', textfont: { color: c.ink, size: 12 }, cliponaxis: false,
+    customdata: WAVES.map(w => [att(w, a).n_responded, att(w, a).n_arm]), hovertemplate: a + ': %{customdata[0]} of %{customdata[1]}<extra></extra>' })),
+    D.layout({ barmode: 'group', showlegend: false, height: 300, yaxis: D.axis({ range: [0, 1.12], tickformat: '.0%', title: { text: 'Share of the arm with an answer on file' } }),
+      xaxis: D.axis({ showgrid: false }) }));
+}
+const items = []; P.beliefs.filter(r => r.kind === 'belief').forEach(r => { if (!items.find(x => x.item === r.item)) items.push({ item: r.item, label: r.label }); });
+const sel = document.getElementById('item');
+sel.innerHTML = items.map(x => `<option value="${x.item}">${D.esc(x.label)}</option>`).join('');
+sel.addEventListener('change', D.renderAll);
+function beliefs() {
+  const c = D.colors(), col = armCol(c), it = sel.value, rows = P.beliefs.filter(r => r.item === it);
+  const prim = rows.filter(r => r.role === 'primary');
+  const waves = WAVES.filter(w => prim.some(r => r.wave === w));
+  D.plot('bel', ARMS.map(a => { const rr = waves.map(w => prim.find(r => r.wave === w && r.arm === a));
+    return { type: 'scatter', mode: 'lines+markers', name: a, x: waves.map(w => WTICK[w]), y: rr.map(r => r ? r.mean : null),
+      error_y: { type: 'data', array: rr.map(r => r ? r.se : 0), color: col[a], thickness: 1.5, width: 0 },
+      line: { color: col[a], width: 2 }, marker: { color: col[a], size: 9, line: { color: c.surface, width: 2 } },
+      customdata: rr.map(r => r ? [r.n, D.f(r.median, 1)] : ['', '']),
+      hovertemplate: a + ': mean %{y:.2f}, median %{customdata[1]}, %{customdata[0]} answers<extra></extra>' }; }),
+    D.layout({ showlegend: false, height: 310, xaxis: D.axis({ showgrid: false }), yaxis: D.axis({ title: { text: 'Mean answer (±1 SE)' } }) }));
+  const r0 = rows[0];
+  const seen = rows.filter(r => r.min !== null);
+  document.getElementById('belnote').textContent = 'Answers range from ' + Math.min(...seen.map(r => r.min)) + ' to ' + Math.max(...seen.map(r => r.max)) +
+    (it === 'belief_productive' ? ' (percent change in own productivity expected from the technology).' : it === 'usedLLM_any' ? ' (1 = has used such a tool).' : ' (1–7 agreement scale).');
+  D.table('tb', tcols, rows);
+}
+const tcols = [{ label: 'Wave', fmt: r => WLAB[r.wave] }, { label: 'Source', fmt: r => r.source + (r.role === 'robustness' ? ' (robustness)' : '') },
+  { label: 'Arm', k: 'arm' }, { label: 'Answers', k: 'n', num: true },
+  { label: 'Mean (SE)', num: true, fmt: r => r.withheld ? 'not shown' : D.f(r.mean, 2) + ' (' + D.f(r.se, 2) + ')' },
+  { label: 'Median', num: true, fmt: r => r.withheld ? '' : D.f(r.median, 1) },
+  { label: 'Range', num: true, fmt: r => r.withheld ? '' : r.min + ' to ' + r.max }];
+function experience() {
+  const c = D.colors(), col = armCol(c), ex = []; P.beliefs.filter(r => r.kind === 'experience').forEach(r => { if (ex.indexOf(r.label) < 0) ex.push(r.label); });
+  D.plot('exp', ARMS.map(a => { const rr = ex.map(l => P.beliefs.find(r => r.label === l && r.arm === a));
+    return { type: 'scatter', mode: 'markers', name: a, y: ex, x: rr.map(r => r ? r.mean : null),
+      error_x: { type: 'data', array: rr.map(r => r ? r.se : 0), color: col[a], thickness: 1.5, width: 0 },
+      marker: { color: col[a], size: 10, line: { color: c.surface, width: 2 } }, customdata: rr.map(r => r ? r.n : ''),
+      hovertemplate: a + ': %{x:.2f} (%{customdata} answers)<extra></extra>' }; }),
+    D.layout({ showlegend: false, height: 320, margin: { l: 10, r: 24, t: 10, b: 46 }, xaxis: D.axis({ range: [1, 7], dtick: 1, title: { text: 'Mean agreement, 1–7' } }),
+      yaxis: D.axis({ autorange: 'reversed', showgrid: false, showline: false, tickfont: { color: c.ink, size: 12 } }) }));
+}
+D.onRender(() => { attrition(); beliefs(); experience(); });
+D.table('ta', [{ label: 'Wave', fmt: r => WLAB[r.wave] }, { label: 'Arm', k: 'arm' }, { label: 'Workers in the arm', k: 'n_arm', num: true },
+  { label: 'Productivity answer on file', k: 'n_responded', num: true }, { label: 'Share', num: true, fmt: r => D.pct(r.share) },
+  { label: 'In the original data file', num: true, fmt: r => r.n_original == null ? '—' : r.n_original }], P.attrition);
+D.table('tall', [{ label: 'Item', k: 'label', w: 240 }].concat(tcols), P.beliefs);
+(function () {
+  const g = (item, role) => P.gaps.find(r => r.item === item && r.role === role);
+  const up = g('usedLLM_any', 'primary'), ur = g('usedLLM_any', 'robustness'), bp = g('belief_productive', 'primary'), br = g('belief_productive', 'robustness');
+  const pp = v => (v >= 0 ? '+' : '−') + Math.abs(100 * v).toFixed(1);
+  document.getElementById('cgap').innerHTML =
+    `The choice of source matters for one of the two items. The share who had used an LLM before differs between the arms by ` +
+    `${pp(up.gap)} percentage points in the instrument files (${up.n_A} and ${up.n_B} answers) and by ${pp(ur.gap)} in the original data file ` +
+    `(${ur.n_A} and ${ur.n_B} answers). For expected productivity the gap is ${D.s(bp.gap, 1)} points of expected change in the instrument files and ` +
+    `${D.s(br.gap, 1)} in the original file. Neither gap is distinguishable from zero.`;
+  D.table('tg', [{ label: 'Item', k: 'label', w: 260 }, { label: 'Source', fmt: r => r.source + (r.role === 'robustness' ? ' (robustness)' : ' (primary)') },
+    { label: 'Answers: AI on set A / on set B', num: true, fmt: r => r.n_A + ' / ' + r.n_B },
+    { label: 'Gap between the arms (SE)', num: true, fmt: r => r.item === 'usedLLM_any' ? pp(r.gap) + ' pp (' + (100 * r.se).toFixed(1) + ')' : D.s(r.gap, 2) + ' (' + D.f(r.se, 2) + ')' }], P.gaps);
+  const r = P.rules.find(x => x.rule === 'second-source'); if (!r) return; const wh = document.getElementById('wh'); wh.hidden = false;
+  wh.innerHTML = '<b>Not shown on the public site:</b> the arm means from the original data file. ' + D.esc(r.reason.charAt(0).toUpperCase() + r.reason.slice(1)) +
+    '. The gap between the arms under each source is shown instead. See the disclosure rule on the Methods page.';
+})();
+</script>
+<script>D.start();</script>
+</body>
+</html>

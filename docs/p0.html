@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Data map — Generative AI at a central bank</title>
+<link rel="stylesheet" href="static/dash.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="static/dash.js"></script>
+</head>
+<body>
+<div class="wip" role="note">⚠ Work in progress — results under revision, not for citation</div>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+  <div class="brand">Generative AI at a central bank<small>Field experiment — working results</small></div>
+<div class="group">Story</div>  <a href="index.html" class="">Overview</a>
+  <a href="p0.html" class="on">Data map</a>
+  <a href="grades.html" class="">Grade distributions</a>
+  <a href="p1.html" class="">The ruler</a>
+  <a href="p2.html" class="">Mean effects</a>
+  <a href="p3.html" class="">Distribution</a>
+  <a href="p4.html" class="">Worker margin</a>
+  <a href="p5.html" class="">Tasks and domains</a>
+  <a href="p6.html" class="">Mechanism pair</a>
+  <a href="p7.html" class="">Beliefs and experience</a>
+<div class="group">Reference</div>  <a href="methods.html" class="">Methods</a>
+  <a href="changelog.html" class="">Changelog</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Data map</h1>
+<span class="pill ok">✓ checks pass</span>  </header>
+<p class="lede">Which data exist, and for how many workers in each randomized arm. The point of this panel is to
+show what is missing.</p>
+<div class="card">
+  <p class="claim">Every worker has graded answers, but not every score rests on two graders, and everything else
+  thins out. Of 1,392 worker-task scores, 1,289
+  average two grades and 103 rest on one; 91 of the workers have a score on
+  all 14 tasks. Specialist scores survive only as a two-grader mean, AI use was coded for about two thirds of
+  treated workers, raw chat transcripts can be attributed for 13, and a third of one arm did not answer the
+  post-experiment survey.
+  <span class="fid">F-001</span> <span class="fid">F-009</span> <span class="fid">F-022</span> <span class="fid">F-033</span></p>
+  <div class="tabs" data-tabs="p0"><span class="lab">Alternatives</span>
+    <button class="on" data-tab="share">Share of each arm covered</button>
+    <button data-tab="count">Head counts</button></div>
+  <div class="legend-row"><span class="key"><i class="sw third"></i><span id="nA"></span></span>
+    <span class="key"><i class="sw fourth"></i><span id="nB"></span></span></div>
+  <div data-pane="p0:share" class="on"><div id="cov" class="plot tall"></div></div>
+  <div data-pane="p0:count"><div id="cnt" class="plot tall"></div></div>
+  <details class="tv" open><summary>Table view</summary><div id="tbl"></div></details>
+  <h3>How many grades stand behind a score</h3>
+  <div id="tcov"></div>
+  <p class="source">Source: <code>dash/data_map</code>, written by <code>p4_04_panel_tables.py</code>. Arms are the
+  randomized roster. “Unlinked” counts workers in the layer who cannot be placed in an arm from that layer alone.</p>
+  <div class="caveats">Caveats
+    <ul>
+      <li>The first grader (H1) did not grade 7 workers; their scores are the second grader's
+      alone. On Q6_A the second grade comes from a third grader and is missing for 12 answers.
+      No score averages three grades.</li>
+      <li>Specialist answers were graded by two people, but only their mean survives; grader agreement cannot be
+      measured for specialist work.</li>
+      <li>AI use on each task comes from the original study's coding of chat transcripts. Which transcripts were
+      coded, and why, is not documented.</li>
+      <li>There are three survey points: a pre-experiment survey about a month earlier, a pre-task survey on the
+      day just before the tasks (t2), and a post-experiment survey on the same day right after them (t3). There is
+      no later follow-up.</li>
+      <li>The pre-task survey appears twice: as read from the instrument files, and as the one belief item the
+      original data file carries. They are the same survey; the original file is less complete, so the instrument
+      files are the primary source and the original file a robustness check.</li>
+      <li>A survey counts as answered when the worker gave the expected-productivity answer; the same rule is used
+      for all three survey points.</li>
+      <li>The post-experiment survey was answered by 80% of one arm and 67% of the other. Anything built on it is
+      exploratory.</li>
+      <li>The full text of the 14 general answers has not been extracted yet; machine grading depends on it.</li>
+    </ul>
+  </div>
+</div>
+  <footer class="page">
+    Built 2026-12-09 · analysis commit <code>a95928f</code> ·
+Work in progress — results under revision, not for citation  </footer>
+</main>
+</div>
+<script>const P = {"arm_A_total": 56, "arm_B_total": 45, "coverage": {"complete": 91, "no_h1": 7, "one": 103, "one_no_h1": 91, "one_q6a": 12, "scores": 1392, "three": 0, "two": 1289}, "coverage_rows": [{"n": 1392, "note": "", "of": 1392, "what": "worker-task scores"}, {"n": 1289, "note": "", "of": 1392, "what": "scores that average two grades"}, {"n": 103, "note": "", "of": 1392, "what": "scores that use one grade"}, {"n": 0, "note": "a third grade exists on Q6_A only, where it replaces H2 (D-011, D-012)", "of": 1392, "what": "scores that average three grades"}, {"n": 91, "note": "13 tasks each", "of": 103, "what": "one-grade scores of workers with no H1 grade"}, {"n": 12, "note": "the third grade could not be reconstructed (D-011)", "of": 103, "what": "one-grade scores on Q6_A (H1 only)"}, {"n": 7, "note": "", "of": 101, "what": "workers with no H1 grade"}, {"n": 91, "note": "", "of": 101, "what": "workers with all 14 scores"}], "rows": [{"arm_A_total": 56, "arm_B_total": 45, "layer": "Generalist grades", "n": 101, "n_arm_A": 56, "n_arm_B": 44, "n_unlinked": 1, "note": "F-001", "source": "grades_long", "what": "workers with any human grade"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Generalist grades", "n": 94, "n_arm_A": 53, "n_arm_B": 40, "n_unlinked": 1, "note": "", "source": "grades_long", "what": "workers graded by H1"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Generalist grades", "n": 101, "n_arm_A": 56, "n_arm_B": 44, "n_unlinked": 1, "note": "", "source": "grades_long", "what": "workers graded by H2"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Generalist grades", "n": 80, "n_arm_A": 49, "n_arm_B": 31, "n_unlinked": 0, "note": "D-011", "source": "grades_long", "what": "workers Q6_A graded by the reconstructed H3"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Generalist grades", "n": 92, "n_arm_A": 52, "n_arm_B": 40, "n_unlinked": 0, "note": "F-007", "source": "grades_long", "what": "workers with H1 and H2 on all 13 shared tasks"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Specialist grades", "n": 84, "n_arm_A": 47, "n_arm_B": 36, "n_unlinked": 1, "note": "grader-level scores lost (OQ-2)", "source": "domain", "what": "workers with specialist scores (two-grader mean only)"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Specialist grades", "n": 81, "n_arm_A": 46, "n_arm_B": 34, "n_unlinked": 1, "note": "OQ-1", "source": "domain", "what": "of these, with a block label"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Extracted submissions", "n": 100, "n_arm_A": 55, "n_arm_B": 44, "n_unlinked": 1, "note": "F-022", "source": "s33_q3b_mechanism", "what": "set-B answer tables parsed (Q1_B, Q3_B)"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Extracted submissions", "n": 98, "n_arm_A": 54, "n_arm_B": 43, "n_unlinked": 1, "note": "F-009", "source": "generalist_file_headers", "what": "workers with a parsed instrument header"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Extracted submissions", "n": 0, "n_arm_A": 0, "n_arm_B": 0, "n_unlinked": 0, "note": "Track B corpus (B1-B3) not yet run", "source": "not built", "what": "all 14 generalist answers as text"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Coded transcripts", "n": 69, "n_arm_A": 40, "n_arm_B": 29, "n_unlinked": 0, "note": "original study\u0027s coding", "source": "transcripts", "what": "workers with a coded AI-use entry on any task"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Raw transcripts", "n": 13, "n_arm_A": 0, "n_arm_B": 13, "n_unlinked": 0, "note": "13 of 44; OQ-15", "source": "s33_q3b_mechanism", "what": "treated set-B workers with an attributable transcript file"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Pre-experiment survey", "n": 100, "n_arm_A": 56, "n_arm_B": 44, "n_unlinked": 0, "note": "about a month before; 101 workers answered at least one item", "source": "panel", "what": "workers with a productivity answer in the pre-experiment survey"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Pre-task survey (t2)", "n": 99, "n_arm_A": 55, "n_arm_B": 44, "n_unlinked": 0, "note": "same day, before the tasks; read from the instrument files (F-009); 96 parsed productivity answers, 95 of them from workers with a known arm; primary source (D-021)", "source": "pretask_survey", "what": "workers with the in-instrument pre-task survey"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Pre-task survey (t2)", "n": 88, "n_arm_A": 52, "n_arm_B": 36, "n_unlinked": 0, "note": "the same survey as the row above (F-032); robustness source (D-021)", "source": "panel", "what": "workers with the pre-task productivity item in the original data file"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Post-experiment survey (t3)", "n": 75, "n_arm_A": 45, "n_arm_B": 30, "n_unlinked": 0, "note": "same day, after the tasks; regressions on this wave exist in the archived 2024 do-file but were not reported in the published paper", "source": "panel", "what": "workers with a productivity answer in the post-experiment survey"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Timing", "n": 99, "n_arm_A": 55, "n_arm_B": 44, "n_unlinked": 0, "note": "F-010", "source": "timing_set", "what": "workers with a duration for both sets"}, {"arm_A_total": 56, "arm_B_total": 45, "layer": "Org tree", "n": 78, "n_arm_A": 41, "n_arm_B": 34, "n_unlinked": 3, "note": "F-011", "source": "org_hierarchy", "what": "workers with an \u00fasek"}]};</script>
+<script>
+document.getElementById('nA').textContent = 'AI on set A (' + P.arm_A_total + ' workers)';
+document.getElementById('nB').textContent = 'AI on set B (' + P.arm_B_total + ' workers)';
+const rows0 = P.rows.filter(r => r.source !== 'not built');
+const lab0 = r => r.what.charAt(0).toUpperCase() + r.what.slice(1);
+function bars0(id, share) {
+  const c = D.colors(), y = rows0.map(lab0);
+  const mk = (k, tot, name, col) => ({ type: 'bar', orientation: 'h', name: name, y: y,
+    x: rows0.map(r => share ? r[k] / tot : r[k]), marker: { color: col }, width: 0.3,
+    customdata: rows0.map(r => [r[k], tot, r.layer]),
+    hovertemplate: '<b>%{y}</b><br>' + name + ': %{customdata[0]} of %{customdata[1]}<extra>%{customdata[2]}</extra>' });
+  D.plot(id, [mk('n_arm_A', P.arm_A_total, 'AI on set A', c.third), mk('n_arm_B', P.arm_B_total, 'AI on set B', c.fourth)],
+    D.layout({ barmode: 'group', showlegend: false, height: 40 * rows0.length + 70, margin: { l: 10, r: 24, t: 10, b: 44 },
+      xaxis: D.axis(share ? { range: [0, 1.02], tickformat: '.0%', title: { text: 'Share of the arm with this data layer' } }
+                          : { title: { text: 'Workers' } }),
+      yaxis: D.axis({ autorange: 'reversed', showgrid: false, showline: false, tickfont: { color: c.ink, size: 12 } }) }));
+}
+D.onRender(() => { bars0('cov', true); bars0('cnt', false); });
+D.table('tbl', [
+  { k: 'layer', label: 'Layer' }, { k: 'what', label: 'What', fmt: lab0 },
+  { k: 'n', label: 'Workers', num: true },
+  { k: 'n_arm_A', label: 'AI on set A', num: true, fmt: r => r.n_arm_A + ' / ' + P.arm_A_total },
+  { k: 'n_arm_B', label: 'AI on set B', num: true, fmt: r => r.n_arm_B + ' / ' + P.arm_B_total },
+  { k: 'n_unlinked', label: 'Unlinked', num: true }, { k: 'note', label: 'Note' }], P.rows);
+D.table('tcov', [{ label: '', fmt: r => r.what.charAt(0).toUpperCase() + r.what.slice(1) }, { k: 'n', label: 'Count', num: true },
+  { k: 'of', label: 'Of', num: true }, { k: 'note', label: 'Note' }], P.coverage_rows);
+</script>
+<script>D.start();</script>
+</body>
+</html>

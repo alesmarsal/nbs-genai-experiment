@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Worker margin — Generative AI at a central bank</title>
+<link rel="stylesheet" href="static/dash.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="static/dash.js"></script>
+</head>
+<body>
+<div class="wip" role="note">⚠ Work in progress — results under revision, not for citation</div>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+  <div class="brand">Generative AI at a central bank<small>Field experiment — working results</small></div>
+<div class="group">Story</div>  <a href="index.html" class="">Overview</a>
+  <a href="p0.html" class="">Data map</a>
+  <a href="grades.html" class="">Grade distributions</a>
+  <a href="p1.html" class="">The ruler</a>
+  <a href="p2.html" class="">Mean effects</a>
+  <a href="p3.html" class="">Distribution</a>
+  <a href="p4.html" class="on">Worker margin</a>
+  <a href="p5.html" class="">Tasks and domains</a>
+  <a href="p6.html" class="">Mechanism pair</a>
+  <a href="p7.html" class="">Beliefs and experience</a>
+<div class="group">Reference</div>  <a href="methods.html" class="">Methods</a>
+  <a href="changelog.html" class="">Changelog</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Worker margin</h1>
+<span class="pill ok">✓ checks pass</span>  </header>
+<p class="lede">AI raises the average worker's comparative advantage in non-routine work. Do workers differ in how
+much? Each worker's measured effect mixes three things: the true effect, the fact that the two twin tasks are not
+identical for that worker, and grading noise. This panel separates them.</p>
+<div class="card">
+  <p class="claim" id="claim"></p>
+  <div class="tabs" data-tabs="p4"><span class="lab">Alternatives</span>
+    <button class="on" data-tab="a">(a) Decomposition, both noise labellings</button>
+    <button data-tab="b">(b) Bound without the covariance assumption</button>
+    <button data-tab="c">(c) Variance contrasts on score levels</button></div>
+
+  <div data-pane="p4:a" class="on">
+    <div id="ga" class="plot"></div>
+    <p class="source">Dots are estimates, bars 95% bootstrap intervals over workers. The measurement-noise variance
+    comes from re-drawing graders and task pairs and is held fixed. “Joint” counts re-sampling of the task pair as
+    noise; “grader-only” counts only disagreement between graders. Here Var(τ) is read off the difference in
+    score variance between the two arms, which equals Var(τ) only if a worker's level and a worker's AI effect are
+    uncorrelated. Tab (b) also gives the limits with the noise variance and the mean effect re-estimated in every
+    draw.</p>
+    <details class="tv" open><summary>Table view</summary><div id="ta"></div></details>
+  </div>
+  <div data-pane="p4:b">
+    <div class="note explore"><b>Exploratory — interpretation pending.</b> Two readings of the same data, side by
+    side. Which one the paper states has not been decided.</div>
+    <div id="gb" class="plot short"></div>
+    <p class="source">Each bar runs from zero to the largest spread of true effects the data allow, as a share of
+    the mean effect. The tick marks the limit at the upper end of the 95% interval with the noise variance and the
+    mean effect held fixed, as first computed; the diamond marks the same limit with both re-estimated in every
+    bootstrap draw <span class="fid">F-035</span>. The first row assumes that level and effect are uncorrelated. The
+    other two assume nothing about that correlation: the measured spread, less measurement noise, is an upper limit
+    on true heterogeneity because the task-pair component cannot be negative. The two rows differ only in what is
+    counted as noise, and neither labelling is more correct than the other.</p>
+    <details class="tv" open><summary>Table view</summary><div id="tb"></div></details>
+  </div>
+  <div data-pane="p4:c">
+    <div id="gc" class="plot"></div>
+    <p class="source">Difference in score variance between the arm with AI and the arm without, by task category,
+    on the normalised score. A negative value means scores are less spread out with AI. This is heterogeneity in
+    score <i>levels</i>, not in comparative advantage. Filled dots: permutation p below .05.</p>
+    <details class="tv" open><summary>Table view</summary><div id="tc"></div></details>
+  </div>
+  <p class="source">Source: <code>dash/var_decomp</code> (from <code>p4_03_flags.py</code>, which first reproduces
+  the Session 3 decomposition), <code>session2/s23_variance_test</code>,
+  <code>session2/s23_variance_by_category</code>. <span class="fid">F-015</span> <span class="fid">F-020</span>
+  <span class="fid">F-029</span></p>
+  <div class="caveats">Caveats
+    <ul>
+      <li>The headline bound, at most a quarter of the mean effect, needs level and effect to be uncorrelated. The
+      distribution panel shows AI compressing scores from below, which is a negative correlation between level and
+      effect, and the routine-level contrast in tab (c) is significantly negative, which a variance alone cannot be.
+      With a negative correlation the between-arm contrast understates true heterogeneity.</li>
+      <li>The assumption-free limit is an upper bound, not an estimate: it charges everything that is not grading
+      noise to true heterogeneity. The truth can be far below it.</li>
+      <li>How much of the measured spread is “noise” depends on a labelling choice: whether a worker doing better
+      on one twin than the other counts as noise or as a real feature of the pair.</li>
+      <li>What the readings agree on is narrower than a statement about noise: with one item per category and arm,
+      a worker's measured AI effect cannot be separated from the task pair that worker happened to face. How much
+      of the measured spread is noise depends on the labelling: <span id="cz"></span>. These limits do not show
+      that workers respond alike; they show how little this design can say about it.</li>
+    </ul>
+  </div>
+</div>
+  <footer class="page">
+    Built 2026-12-09 · analysis commit <code>a95928f</code> ·
+Work in progress — results under revision, not for citation  </footer>
+</main>
+</div>
+<script>const P = {"by_cat": [{"D": -0.0846, "D_A": -0.0008, "D_B": -0.1683, "detectable_D_80": 0.2588, "detectable_SD_tau": 0.5087, "n_A": 100, "n_B": 100, "object": "a (ns)", "p_2sided": 0.3668, "sd_null": 0.0924, "treated_ceiling_share": 0.85, "var_ctrl": 0.3657}, {"D": -0.1717, "D_A": -0.4782, "D_B": 0.1348, "detectable_D_80": 0.6621, "detectable_SD_tau": 0.8137, "n_A": 100, "n_B": 100, "object": "ic (ns)", "p_2sided": 0.4792, "sd_null": 0.2365, "treated_ceiling_share": 0.76, "var_ctrl": 0.8413}, {"D": 0.0348, "D_A": -0.1217, "D_B": 0.1914, "detectable_D_80": 0.7676, "detectable_SD_tau": 0.8761, "n_A": 92, "n_B": 100, "object": "lm (ns)", "p_2sided": 0.9014, "sd_null": 0.2741, "treated_ceiling_share": 0.23, "var_ctrl": 0.8276}, {"D": -0.2991, "D_A": -0.1457, "D_B": -0.4526, "detectable_D_80": 0.4947, "detectable_SD_tau": 0.7034, "n_A": 100, "n_B": 100, "object": "nc (ns)", "p_2sided": 0.0908, "sd_null": 0.1767, "treated_ceiling_share": 0.41, "var_ctrl": 0.8019}, {"D": -0.0173, "D_A": -0.4358, "D_B": 0.4011, "detectable_D_80": 0.6237, "detectable_SD_tau": 0.7897, "n_A": 100, "n_B": 100, "object": "nm (ns)", "p_2sided": 0.9428, "sd_null": 0.2227, "treated_ceiling_share": 0.43, "var_ctrl": 0.8446}, {"D": -0.5035, "D_A": -0.5539, "D_B": -0.4532, "detectable_D_80": 0.2911, "detectable_SD_tau": 0.5395, "n_A": 100, "n_B": 100, "object": "rc (ns)", "p_2sided": 0.0, "sd_null": 0.104, "treated_ceiling_share": 0.52, "var_ctrl": 0.6997}, {"D": -0.1802, "D_A": -0.2493, "D_B": -0.1112, "detectable_D_80": 0.3507, "detectable_SD_tau": 0.5922, "n_A": 100, "n_B": 100, "object": "rm (ns)", "p_2sided": 0.148, "sd_null": 0.1252, "treated_ceiling_share": 0.05, "var_ctrl": 0.7185}, {"D": -1.5026, "D_A": 2.0558, "D_B": -5.061, "detectable_D_80": 6.8942, "detectable_SD_tau": 2.6257, "n_A": 100, "n_B": 100, "object": "a (raw)", "p_2sided": 0.5476, "sd_null": 2.4622, "treated_ceiling_share": 0.85, "var_ctrl": 10.7193}, {"D": -4.8762, "D_A": -9.017, "D_B": -0.7354, "detectable_D_80": 5.4048, "detectable_SD_tau": 2.3248, "n_A": 100, "n_B": 100, "object": "ic (raw)", "p_2sided": 0.0076, "sd_null": 1.9303, "treated_ceiling_share": 0.76, "var_ctrl": 8.4609}, {"D": -1.4189, "D_A": -2.3525, "D_B": -0.4853, "detectable_D_80": 3.9976, "detectable_SD_tau": 1.9994, "n_A": 92, "n_B": 100, "object": "lm (raw)", "p_2sided": 0.3426, "sd_null": 1.4277, "treated_ceiling_share": 0.23, "var_ctrl": 5.1498}, {"D": -3.3333, "D_A": -0.7255, "D_B": -5.9411, "detectable_D_80": 3.5462, "detectable_SD_tau": 1.8831, "n_A": 100, "n_B": 100, "object": "nc (raw)", "p_2sided": 0.0032, "sd_null": 1.2665, "treated_ceiling_share": 0.41, "var_ctrl": 6.3986}, {"D": 0.8159, "D_A": -2.3378, "D_B": 3.9697, "detectable_D_80": 3.6704, "detectable_SD_tau": 1.9158, "n_A": 100, "n_B": 100, "object": "nm (raw)", "p_2sided": 0.5446, "sd_null": 1.3108, "treated_ceiling_share": 0.43, "var_ctrl": 3.9888}, {"D": -5.4432, "D_A": -5.0065, "D_B": -5.88, "detectable_D_80": 4.0603, "detectable_SD_tau": 2.015, "n_A": 100, "n_B": 100, "object": "rc (raw)", "p_2sided": 0.0, "sd_null": 1.4501, "treated_ceiling_share": 0.52, "var_ctrl": 8.4196}, {"D": -2.8599, "D_A": -4.4413, "D_B": -1.2785, "detectable_D_80": 4.702, "detectable_SD_tau": 2.1684, "n_A": 100, "n_B": 100, "object": "rm (raw)", "p_2sided": 0.0896, "sd_null": 1.6793, "treated_ceiling_share": 0.05, "var_ctrl": 6.2775}], "category_label": {"a": "Analytical", "ic": "Communication", "lm": "Leadership / management", "nc": "Non-routine cognitive", "nm": "Non-routine manual", "rc": "Routine cognitive", "rm": "Routine manual"}, "decomp": [{"B": 2000, "V": 0.9595, "V_hi": 1.252, "V_lo": 0.6618, "X": -0.0791, "Y": 0.4473, "Z": 0.6319, "bound": 0.3532, "bound_hi": 0.6458, "bound_hi_rc": 0.6634, "bound_rc": 0.3509, "cov_dtau": -0.0308, "labelling": "joint", "mean_dca": 1.4656, "mean_dca_hi": 1.6613, "mean_dca_lo": 1.2659, "n": 91, "n_A": 51, "n_B": 40, "sd_bound": 0.5943, "sd_bound_hi": 0.8036, "sd_bound_hi_rc": 0.8145, "sd_bound_hi_share": 0.5483, "sd_bound_hi_share_rc": 0.5888, "sd_bound_rc": 0.5924, "sd_bound_share": 0.4055, "sd_bound_share_rc": 0.4042, "sd_tau_D_hi": 0.3256, "sd_tau_D_hi_share": 0.2222, "sd_tau_D_hi_share_rc": 0.2316, "share_draws_bound_zero": 0.014, "sigma_e2": 0.6062, "sigma_e2_rc_hi": 0.7551, "sigma_e2_rc_lo": 0.4763, "sigma_e2_sample": 0.6086, "var_d": 0.4291, "var_d_hi": 0.8012, "var_d_lo": 0.0715, "var_tau_D": -0.0759, "var_tau_D_hi": 0.106, "var_tau_D_lo": -0.2715}, {"B": 2000, "V": 0.9595, "V_hi": 1.252, "V_lo": 0.6618, "X": -0.0791, "Y": 1.0081, "Z": 0.071, "bound": 0.8913, "bound_hi": 1.1838, "bound_hi_rc": 1.1836, "bound_rc": 0.8913, "cov_dtau": -0.0308, "labelling": "grader-only", "mean_dca": 1.4656, "mean_dca_hi": 1.6613, "mean_dca_lo": 1.2659, "n": 91, "n_A": 51, "n_B": 40, "sd_bound": 0.9441, "sd_bound_hi": 1.088, "sd_bound_hi_rc": 1.0879, "sd_bound_hi_share": 0.7424, "sd_bound_hi_share_rc": 0.805, "sd_bound_rc": 0.9441, "sd_bound_share": 0.6442, "sd_bound_share_rc": 0.6442, "sd_tau_D_hi": 0.3256, "sd_tau_D_hi_share": 0.2222, "sd_tau_D_hi_share_rc": 0.2316, "share_draws_bound_zero": 0.0, "sigma_e2": 0.0682, "sigma_e2_rc_hi": 0.0802, "sigma_e2_rc_lo": 0.057, "sigma_e2_sample": 0.0682, "var_d": 0.9672, "var_d_hi": 1.3393, "var_d_lo": 0.6096, "var_tau_D": -0.0759, "var_tau_D_hi": 0.106, "var_tau_D_lo": -0.2715}], "var_test": [{"D": -0.0759, "D_A": -0.1108, "D_B": -0.041, "detectable_D_80": 0.28, "detectable_SD_tau": 0.5292, "n_A": 91, "n_B": 91, "object": "CA (ns, drop pair)  [PRIMARY]", "p_2sided": 0.4476, "sd_null": 0.1, "var_ctrl": 0.4716}, {"D": -0.0607, "D_A": -0.0848, "D_B": -0.0366, "detectable_D_80": 0.246, "detectable_SD_tau": 0.496, "n_A": 91, "n_B": 91, "object": "CA (ns, all tasks)", "p_2sided": 0.4898, "sd_null": 0.0878, "var_ctrl": 0.4089}, {"D": -1.5239, "D_A": -1.6081, "D_B": -1.4398, "detectable_D_80": 2.2182, "detectable_SD_tau": 1.4893, "n_A": 91, "n_B": 91, "object": "CA (raw, drop pair)", "p_2sided": 0.055, "sd_null": 0.7922, "var_ctrl": 3.756}, {"D": -0.1997, "D_A": -0.2435, "D_B": -0.156, "detectable_D_80": 0.1671, "detectable_SD_tau": 0.4088, "n_A": 91, "n_B": 91, "object": "routine level (ns)", "p_2sided": 0.0, "sd_null": 0.0597, "var_ctrl": 0.3643}, {"D": -0.0148, "D_A": -0.0067, "D_B": -0.023, "detectable_D_80": 0.2538, "detectable_SD_tau": 0.5037, "n_A": 91, "n_B": 91, "object": "non-routine level (ns, drop pair)", "p_2sided": 0.8826, "sd_null": 0.0906, "var_ctrl": 0.3208}, {"D": 0.0075, "D_A": 0.0076, "D_B": 0.0074, "detectable_D_80": 0.1869, "detectable_SD_tau": 0.4323, "n_A": 91, "n_B": 91, "object": "non-routine level (ns, all)", "p_2sided": 0.9044, "sd_null": 0.0667, "var_ctrl": 0.2273}, {"D": -2.2737, "D_A": -2.6977, "D_B": -1.8498, "detectable_D_80": 1.8735, "detectable_SD_tau": 1.3688, "n_A": 91, "n_B": 91, "object": "routine level (raw)", "p_2sided": 0.0004, "sd_null": 0.6691, "var_ctrl": 3.6383}, {"D": -0.7179, "D_A": -0.8689, "D_B": -0.5669, "detectable_D_80": 1.4532, "detectable_SD_tau": 1.2055, "n_A": 91, "n_B": 91, "object": "non-routine level (raw, drop pair)", "p_2sided": 0.1764, "sd_null": 0.519, "var_ctrl": 2.2212}, {"D": 2.1402, "D_A": 2.8809, "D_B": 1.3995, "detectable_D_80": 1.5416, "detectable_SD_tau": 1.2416, "n_A": 81, "n_B": 81, "object": "specialist level (z within block)", "p_2sided": 0.0, "sd_null": 0.5506, "var_ctrl": 0.9523}]};</script>
+<script>
+const J = P.decomp.find(r => r.labelling === 'joint'), G = P.decomp.find(r => r.labelling === 'grader-only');
+document.getElementById('claim').innerHTML =
+  `Measured individual effects vary widely (variance ${D.f(J.V, 2)} around a mean of ${D.s(J.mean_dca, 2)}). How much of that spread ` +
+  `is noise depends on what is counted as noise: ${D.pct(J.Z)} if a worker's difference between the twin tasks counts as noise, ` +
+  `${D.pct(G.Z)} if only disagreement between graders does. ` +
+  `Read through the between-arm variance contrast, true heterogeneity is ${D.f(J.var_tau_D, 3)} ${D.ci(J.var_tau_D_lo, J.var_tau_D_hi, 3)}: ` +
+  `a standard deviation of at most ${D.f(J.sd_tau_D_hi, 2)}, or ${D.pct(J.sd_tau_D_hi_share)} of the mean effect. ` +
+  `Without the assumption behind that reading the limit depends on what is counted as noise: ${D.pct(J.sd_bound_share)} of the mean effect ` +
+  `(${D.pct(J.sd_bound_hi_share)} at the upper 95% bound) if a worker's difference between the twin tasks counts as noise, ` +
+  `${D.pct(G.sd_bound_share)} (${D.pct(G.sd_bound_hi_share)}) if only disagreement between graders does. With the noise and the mean effect ` +
+  `re-estimated in every bootstrap draw the upper bounds are ${D.pct(J.sd_bound_hi_share_rc)} and ${D.pct(G.sd_bound_hi_share_rc)}. ` +
+  `<span class="fid">F-020</span> <span class="fid">F-029</span> <span class="fid">F-035</span>`;
+document.getElementById('cz').textContent = `${D.pct(J.Z)} under the joint labelling, ${D.pct(G.Z)} under grader-only`;
+
+function decomp() {
+  const rows = [];
+  [[J, 'joint'], [G, 'grader-only']].forEach(([r, lab]) => {
+    rows.push({ label: 'True effect heterogeneity — ' + lab, v: r.var_tau_D, lo: r.var_tau_D_lo, hi: r.var_tau_D_hi });
+    rows.push({ label: 'Task-pair idiosyncrasy — ' + lab, v: r.var_d, lo: r.var_d_lo, hi: r.var_d_hi });
+    rows.push({ label: 'Measurement noise — ' + lab, v: r.sigma_e2, lo: null, hi: null, extra: 'held fixed' });
+    rows.push({ label: 'Measured spread V — ' + lab, v: r.V, lo: r.V_lo, hi: r.V_hi });
+  });
+  D.forest('ga', rows, { xtitle: 'Variance (normalised score units squared)', nd: 3 });
+}
+function bound() {
+  const c = D.colors();
+  const rows = [
+    { label: 'Level and effect uncorrelated', v: J.sd_tau_D_hi_share, hi: J.sd_tau_D_hi_share, rc: J.sd_tau_D_hi_share_rc },
+    { label: 'No assumption — joint noise labelling', v: J.sd_bound_share, hi: J.sd_bound_hi_share, rc: J.sd_bound_hi_share_rc },
+    { label: 'No assumption — grader-only labelling', v: G.sd_bound_share, hi: G.sd_bound_hi_share, rc: G.sd_bound_hi_share_rc }];
+  D.plot('gb', [
+    { type: 'bar', orientation: 'h', y: rows.map(r => r.label), x: rows.map(r => r.v), width: 0.32, marker: { color: c.ai },
+      /* the value sits inside the bar end: to the right of it are the two markers of the upper bound */
+      text: rows.map(r => D.pct(r.v)), textposition: 'inside', insidetextanchor: 'end', textangle: 0,
+      insidetextfont: { color: '#ffffff', size: 12 }, constraintext: 'none',
+      hovertemplate: '%{y}: true heterogeneity is at most %{x:.0%} of the mean effect<extra></extra>', name: 'Limit' },
+    { type: 'scatter', mode: 'markers', y: rows.map(r => r.label), x: rows.map(r => r.hi), name: 'Limit at the upper 95% bound',
+      marker: { color: c.ink, size: 9, symbol: 'line-ns-open', line: { width: 2, color: c.ink } },
+      hovertemplate: 'at the upper 95% bound, noise and mean held fixed: %{x:.0%}<extra></extra>' },
+    { type: 'scatter', mode: 'markers', y: rows.map(r => r.label), x: rows.map(r => r.rc), name: 'Upper 95% bound, noise and mean re-estimated',
+      marker: { color: c.ink, size: 9, symbol: 'diamond-open', line: { width: 2, color: c.ink } },
+      hovertemplate: 'at the upper 95% bound, noise and mean re-estimated in each draw: %{x:.0%}<extra></extra>' }],
+    D.layout({ showlegend: false, height: 250, margin: { l: 10, r: 30, t: 10, b: 46 },
+      xaxis: D.axis({ range: [0, 1], tickformat: '.0%', title: { text: 'Upper limit on SD of the true effect, as a share of the mean effect' } }),
+      yaxis: D.axis({ autorange: 'reversed', showgrid: false, showline: false, tickfont: { color: c.ink, size: 12 } }) }));
+}
+const cats = P.by_cat.filter(r => r.object.indexOf('(ns)') > 0);
+function levels() {
+  const c = D.colors(), lab = r => P.category_label[r.object.split(' ')[0]];
+  D.plot('gc', [{ type: 'scatter', mode: 'markers', y: cats.map(lab), x: cats.map(r => r.D),
+    marker: { size: 11, color: cats.map(r => r.p_2sided < 0.05 ? c.ai : c.surface), line: { color: c.ai, width: 2 } },
+    customdata: cats.map(r => [D.p(r.p_2sided), D.pct(r.treated_ceiling_share)]),
+    hovertemplate: '<b>%{y}</b><br>variance difference %{x:+.2f}, p = %{customdata[0]}<br>treated at the maximum: %{customdata[1]}<extra></extra>' }],
+    D.layout({ showlegend: false, height: 330, margin: { l: 10, r: 24, t: 10, b: 46 },
+      xaxis: D.axis({ zeroline: true, zerolinecolor: c.axis, title: { text: 'Variance with AI − variance without (normalised score)' } }),
+      yaxis: D.axis({ autorange: 'reversed', showgrid: false, showline: false, tickfont: { color: c.ink, size: 12 } }) }));
+}
+D.onRender(() => { decomp(); bound(); levels(); });
+D.table('ta', [
+  { label: 'Noise labelling', k: 'labelling' }, { label: 'Workers', k: 'n', num: true },
+  { label: 'Measured spread V', num: true, fmt: r => D.f(r.V, 3) + ' ' + D.ci(r.V_lo, r.V_hi, 3) },
+  { label: 'Var(τ), between-arm reading', num: true, fmt: r => D.f(r.var_tau_D, 3) + ' ' + D.ci(r.var_tau_D_lo, r.var_tau_D_hi, 3) },
+  { label: 'Task-pair Var(d)', num: true, fmt: r => D.f(r.var_d, 3) + ' ' + D.ci(r.var_d_lo, r.var_d_hi, 3) },
+  { label: 'Noise σ²', num: true, fmt: r => D.f(r.sigma_e2, 3) },
+  { label: 'Shares of V: τ / pair / noise', num: true, fmt: r => D.pct(r.X) + ' / ' + D.pct(r.Y) + ' / ' + D.pct(r.Z) }], P.decomp);
+D.table('tb', [
+  { label: 'Reading', k: 'w' }, { label: 'Limit on Var(τ)', num: true, fmt: r => D.f(r.v, 3) },
+  { label: 'Limit on SD(τ)', num: true, fmt: r => D.f(r.sd, 2) }, { label: 'Share of mean effect', num: true, fmt: r => D.pct(r.sh) },
+  { label: 'SD(τ) at the upper 95% bound, noise and mean held fixed', num: true, fmt: r => D.f(r.sdhi, 2) + ' (' + D.pct(r.shhi) + ')' },
+  { label: 'The same, noise and mean re-estimated in each draw', num: true, fmt: r => (r.sdrc === null ? '' : D.f(r.sdrc, 2) + ' ') + '(' + D.pct(r.shrc) + ')' }], [
+  { w: 'Level and effect uncorrelated (between-arm contrast)', v: J.var_tau_D_hi, sd: J.sd_tau_D_hi, sh: J.sd_tau_D_hi_share, sdhi: J.sd_tau_D_hi, shhi: J.sd_tau_D_hi_share, sdrc: null, shrc: J.sd_tau_D_hi_share_rc },
+  { w: 'No assumption — joint noise labelling', v: J.bound, sd: J.sd_bound, sh: J.sd_bound_share, sdhi: J.sd_bound_hi, shhi: J.sd_bound_hi_share, sdrc: J.sd_bound_hi_rc, shrc: J.sd_bound_hi_share_rc },
+  { w: 'No assumption — grader-only labelling', v: G.bound, sd: G.sd_bound, sh: G.sd_bound_share, sdhi: G.sd_bound_hi, shhi: G.sd_bound_hi_share, sdrc: G.sd_bound_hi_rc, shrc: G.sd_bound_hi_share_rc }]);
+D.table('tc', [
+  { label: 'Object', k: 'object' }, { label: 'Variance difference D', num: true, fmt: r => D.s(r.D, 3) },
+  { label: 'p (permutation)', num: true, fmt: r => D.p(r.p_2sided) },
+  { label: 'Smallest D detectable at 80% power', num: true, fmt: r => D.f(r.detectable_D_80, 3) },
+  { label: 'Treated at the maximum', num: true, fmt: r => D.pct(r.treated_ceiling_share) }],
+  P.var_test.map(r => Object.assign({ treated_ceiling_share: null }, r)).concat(P.by_cat));
+</script>
+<script>D.start();</script>
+</body>
+</html>

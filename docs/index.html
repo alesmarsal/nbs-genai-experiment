@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Overview — Generative AI at a central bank</title>
+<link rel="stylesheet" href="static/dash.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="static/dash.js"></script>
+</head>
+<body>
+<div class="wip" role="note">⚠ Work in progress — results under revision, not for citation</div>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+  <div class="brand">Generative AI at a central bank<small>Field experiment — working results</small></div>
+<div class="group">Story</div>  <a href="index.html" class="on">Overview</a>
+  <a href="p0.html" class="">Data map</a>
+  <a href="grades.html" class="">Grade distributions</a>
+  <a href="p1.html" class="">The ruler</a>
+  <a href="p2.html" class="">Mean effects</a>
+  <a href="p3.html" class="">Distribution</a>
+  <a href="p4.html" class="">Worker margin</a>
+  <a href="p5.html" class="">Tasks and domains</a>
+  <a href="p6.html" class="">Mechanism pair</a>
+  <a href="p7.html" class="">Beliefs and experience</a>
+<div class="group">Reference</div>  <a href="methods.html" class="">Methods</a>
+  <a href="changelog.html" class="">Changelog</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Overview</h1>
+<span class="pill ok">✓ checks pass</span>  </header>
+<p class="lede">A randomized field experiment at a central bank. 101 knowledge workers each did two
+matched sets of seven general workplace tasks, one set with a generative-AI assistant and one without; which set had
+AI was drawn at random. Specialists also did tasks from their own domain. Human graders scored the answers blind:
+1,289 of the 1,392 worker-task scores average two
+grades and 103 rest on one. 91 of the 101 workers have a score
+on all 14 tasks. These pages show what the data say, how firmly, and where the open questions are.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="v" id="t1"></div><div class="l">shift in comparative advantage toward non-routine work</div>
+    <div class="s">mean within-worker change, control-normalised score units <span class="fid">F-014</span></div></div>
+  <div class="tile"><div class="v" id="t2"></div><div class="l">tasks where AI's gain, in rubric points, shrinks as you move up the score distribution</div>
+    <div class="s" id="t2s"></div></div>
+  <div class="tile"><div class="v" id="t3"></div><div class="l">range of specialist gains across the bank's domains</div>
+    <div class="s">in control standard deviations of each domain <span class="fid">F-021</span> <span class="fid">F-028</span></div></div>
+  <div class="tile"><div class="v" id="t4"></div><div class="l">rubric points: counting shapes in an image vs retrieving statistics</div>
+    <div class="s">the two ends of AI's effect on general tasks <span class="fid">F-018</span> <span class="fid">F-022</span></div></div>
+</div>
+
+<div class="card">
+  <h2>The argument, panel by panel</h2>
+  <div class="steps">
+    <a href="p0.html"><b>Data map</b><span>What was collected and for whom, and what is missing.</span></a>
+    <a href="grades.html"><b>Grade distributions</b><span>Every task, every grader, both arms. Choose the task, the grader and the view.</span></a>
+    <a href="p1.html"><b>The ruler</b><span>Scores are capped at 0 and 10, and on several tasks most of an arm sits at a cap. How much two rankings of the same workers disagree by measurement alone.</span></a>
+    <a href="p2.html"><b>Mean effects</b><span>AI raises scores on most tasks and by about one standard deviation more on non-routine work.</span></a>
+    <a href="p3.html"><b>Distribution</b><span>Within a task, AI's gain is large at the bottom of the score distribution and small at the top.</span></a>
+    <a href="p4.html"><b>Worker margin</b><span>How much workers differ in what AI does for them — and how far the answer depends on one assumption.</span></a>
+    <a href="p5.html"><b>Tasks and domains</b><span>The heterogeneity that is clearly there: across tasks and across specialist domains.</span></a>
+    <a href="p6.html"><b>Mechanism pair</b><span>Two tasks in the same set: one where the model supplies correct facts, one built on an image. Whether the image was given to the model is not established.</span></a>
+    <a href="p7.html"><b>Beliefs and experience</b><span>Survey answers before and after, by which set a worker did with AI. Exploratory.</span></a>
+    <a href="methods.html"><b>Methods</b><span>Data sources, the primary specification, grader labels and the disclosure rule.</span></a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>How to read these pages</h2>
+  <p>Each panel states one claim and names the entry in the project's findings ledger that holds it, shown as a tag
+  such as <span class="fid">F-021</span>. Numbers under an <span class="pill explore">Exploratory</span> label are
+  not recorded in the results ledger as findings: they are shown so that readers can judge the ones that are. Where
+  two defensible versions of a result exist, both are shown side by side. An entry in the results ledger records a
+  result after it was estimated; it is not a pre-registration.</p>
+  <p>The primary specification is the mean of the human grades on file for an answer (two for most scores, one for
+  some; see <a href="methods.html">Methods</a>), on a score normalised within each task against the
+  control group. Views built on a single grader are labelled as sensitivity views.</p>
+</div>
+  <footer class="page">
+    Built 2026-12-09 · analysis commit <code>a95928f</code> ·
+Work in progress — results under revision, not for citation  </footer>
+</main>
+</div>
+<script>const P = {"block_max": 3.6949, "block_min": 0.7321, "ci_excl": 6, "coverage": {"complete": 91, "no_h1": 7, "one": 103, "one_no_h1": 91, "one_q6a": 12, "scores": 1392, "three": 0, "two": 1289}, "kappa": 1.0853, "kappa_se": 0.1292, "mean_dca": 1.4656, "mean_dca_se": 0.1018, "n_tasks": 14, "n_workers": 101, "neg_ns": 13, "neg_raw": 12, "q1b": 4.4448, "q3b": -2.47, "wrong_c": 0.4286, "wrong_t": 0.8636};</script>
+<script>
+document.getElementById('t1').textContent = D.s(P.mean_dca, 2);
+document.getElementById('t2').textContent = P.neg_raw + ' of ' + P.n_tasks;
+document.getElementById('t2s').innerHTML = P.neg_ns + ' of ' + P.n_tasks +
+  ' on the normalised score: the count depends on the scale. On rubric points the interval excludes zero on ' + P.ci_excl +
+  ' tasks. <span class="fid">F-021</span> <span class="fid">F-034</span>';
+document.getElementById('t3').textContent = D.s(P.block_min, 1) + ' to ' + D.s(P.block_max, 1);
+document.getElementById('t4').textContent = D.s(P.q3b, 1) + ' / ' + D.s(P.q1b, 1);
+</script>
+<script>D.start();</script>
+</body>
+</html>

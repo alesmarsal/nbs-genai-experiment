@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mechanism pair — Generative AI at a central bank</title>
+<link rel="stylesheet" href="static/dash.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="static/dash.js"></script>
+</head>
+<body>
+<div class="wip" role="note">⚠ Work in progress — results under revision, not for citation</div>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+  <div class="brand">Generative AI at a central bank<small>Field experiment — working results</small></div>
+<div class="group">Story</div>  <a href="index.html" class="">Overview</a>
+  <a href="p0.html" class="">Data map</a>
+  <a href="grades.html" class="">Grade distributions</a>
+  <a href="p1.html" class="">The ruler</a>
+  <a href="p2.html" class="">Mean effects</a>
+  <a href="p3.html" class="">Distribution</a>
+  <a href="p4.html" class="">Worker margin</a>
+  <a href="p5.html" class="">Tasks and domains</a>
+  <a href="p6.html" class="on">Mechanism pair</a>
+  <a href="p7.html" class="">Beliefs and experience</a>
+<div class="group">Reference</div>  <a href="methods.html" class="">Methods</a>
+  <a href="changelog.html" class="">Changelog</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Mechanism pair</h1>
+<span class="pill ok">✓ checks pass</span>  </header>
+<p class="lede">Two tasks from the same set, done by the same workers in the same sitting, on which AI works in
+opposite directions. One asks for facts the model knows. The other asks workers to count shapes in an image; whether
+the image was given to the model is not established (open question OQ-15).</p>
+<div class="card">
+  <p class="claim" id="claim"></p>
+  <div class="two">
+    <div><h3>Workers with at least one wrong entry</h3>
+      <div class="legend-row"><span class="key"><i class="sw ai"></i>With AI</span><span class="key"><i class="sw ctrl"></i>Without AI (control)</span></div>
+      <div id="wrong" class="plot short"></div></div>
+    <div><h3>Score distributions</h3>
+      <div class="legend-row"><span class="key"><i class="sw ai"></i>With AI</span><span class="key"><i class="sw ctrl"></i>Without AI (control)</span></div>
+      <div id="hist" class="plot short"></div></div>
+  </div>
+  <p class="source">Wrong entries are counted in the answer tables workers submitted. For Q1_B an entry is correct
+  if it lies within one percentage point of either official unemployment series; for Q3_B the reference counts are those entered by controls who scored 9
+  or more. Each arm has one mean score per task, over every graded worker of the arm; the wrong-entry columns cover
+  the workers whose answer table could be read, and each column names its own count. Source:
+  <code>dash/mechanism</code>, <code>dash/dist</code>, <code>dash/stats</code>.</p>
+  <details class="tv" open><summary>Table view</summary><div id="tm"></div></details>
+</div>
+<div class="card">
+  <h2>Did treated workers use AI on these tasks?</h2>
+  <p class="claim" id="cuse"></p>
+  <div id="tuse"></div>
+  <p class="source">From the original study's coding of chat transcripts. <span id="whuse"></span> Source:
+  <code>dash/ai_use</code>. <span class="fid">F-026</span></p>
+</div>
+<div class="card">
+  <h2>Is the loss on the image task larger for more skilled workers?</h2>
+  <div class="note explore"><b>Interpretation pending.</b> Three versions of the same comparison, side by side. The
+  first is the one originally reported. <span class="fid">F-018</span> <span class="fid">F-030</span></div>
+  <p class="claim" id="cint"></p>
+  <div class="legend-row"><span class="key"><i class="sw third"></i>Higher-baseline half</span><span class="key"><i class="sw fourth"></i>Lower-baseline half</span></div>
+  <div class="scroll"><div id="halves" class="plot" style="min-width:720px"></div></div>
+  <details class="tv" open><summary>Table view: AI effect within each half</summary><div id="thalf"></div></details>
+  <p class="source" id="hsrc"></p>
+  <div class="note" id="wh" hidden></div>
+  <details class="tv" open><summary>Table view</summary><div id="tint"></div></details>
+  <div class="caveats">Caveats
+    <ul>
+      <li>The average loss on the image task (about 2.5 points) is a randomized comparison and does not depend on
+      any of this. Only the claim about <i>who</i> loses more does.</li>
+      <li>With the task left out of the baseline the interaction is imprecise: it cannot rule out an effect of the
+      size first reported; it removes the evidence for one.</li>
+      <li>Comparing workers who used AI with those who did not is not randomized, and only two treated workers
+      with a coded transcript did not use it.</li>
+      <li>Raw chat transcripts can be attributed for 13 of the 44 treated workers, so what was asked of the model
+      is documented for a minority.</li>
+    </ul>
+  </div>
+</div>
+  <footer class="page">
+    Built 2026-12-09 · analysis commit <code>a95928f</code> ·
+Work in progress — results under revision, not for citation  </footer>
+</main>
+</div>
+<script>const P = {"ai_use": [{"group": "coded, used AI", "mean_score": null, "n": 28, "n_coded": 29, "n_treated": 44, "n_used": 28, "task": "Q1_B", "withheld": true}, {"group": "coded, did not use AI", "mean_score": null, "n": 1, "n_coded": 29, "n_treated": 44, "n_used": 28, "task": "Q1_B", "withheld": true}, {"group": "transcript not coded", "mean_score": null, "n": 15, "n_coded": 29, "n_treated": 44, "n_used": 28, "task": "Q1_B", "withheld": true}, {"group": "control", "mean_score": 2.5893, "n": 56, "n_coded": 29, "n_treated": 44, "n_used": 28, "task": "Q1_B", "withheld": false}, {"group": "coded, used AI", "mean_score": null, "n": 27, "n_coded": 29, "n_treated": 44, "n_used": 27, "task": "Q3_B", "withheld": true}, {"group": "coded, did not use AI", "mean_score": null, "n": 2, "n_coded": 29, "n_treated": 44, "n_used": 27, "task": "Q3_B", "withheld": true}, {"group": "transcript not coded", "mean_score": null, "n": 15, "n_coded": 29, "n_treated": 44, "n_used": 27, "task": "Q3_B", "withheld": true}, {"group": "control", "mean_score": 8.2768, "n": 56, "n_coded": 29, "n_treated": 44, "n_used": 27, "task": "Q3_B", "withheld": false}], "dist": {"Q1_B": {"raw": {"AI": {"bins": [[0.0, 1.0, 0.0, 0], [1.0, 2.0, 0.0227, 1], [2.0, 3.0, 0.0227, 1], [3.0, 4.0, 0.0, 0], [4.0, 5.0, 0.0, 0], [5.0, 6.0, 0.0682, 3], [6.0, 7.0, 0.1136, 5], [7.0, 8.0, 0.1136, 5], [8.0, 9.0, 0.5909, 26], [9.0, 10.0, 0.0455, 2]], "ceil": [10.0, 0.0, 0], "floor": [0.0, 0.0227, 1], "n": 44}, "control": {"bins": [[0.0, 1.0, 0.0, 0], [1.0, 2.0, 0.1429, 8], [2.0, 3.0, 0.0714, 4], [3.0, 4.0, 0.0536, 3], [4.0, 5.0, 0.0714, 4], [5.0, 6.0, 0.0, 0], [6.0, 7.0, 0.0357, 2], [7.0, 8.0, 0.0536, 3], [8.0, 9.0, 0.0893, 5], [9.0, 10.0, 0.0179, 1]], "ceil": [10.0, 0.0357, 2], "floor": [0.0, 0.4286, 24], "n": 56}}}, "Q3_B": {"raw": {"AI": {"bins": [[0.0, 1.0, 0.0, 0], [1.0, 2.0, 0.0, 0], [2.0, 3.0, 0.0227, 1], [3.0, 4.0, 0.0227, 1], [4.0, 5.0, 0.1364, 6], [5.0, 6.0, 0.4545, 20], [6.0, 7.0, 0.2045, 9], [7.0, 8.0, 0.0227, 1], [8.0, 9.0, 0.0227, 1], [9.0, 10.0, 0.0, 0]], "ceil": [10.0, 0.1136, 5], "floor": [0.0, 0.0, 0], "n": 44}, "control": {"bins": [[0.0, 1.0, 0.0, 0], [1.0, 2.0, 0.0179, 1], [2.0, 3.0, 0.0, 0], [3.0, 4.0, 0.0, 0], [4.0, 5.0, 0.0357, 2], [5.0, 6.0, 0.0536, 3], [6.0, 7.0, 0.25, 14], [7.0, 8.0, 0.0714, 4], [8.0, 9.0, 0.0179, 1], [9.0, 10.0, 0.0, 0]], "ceil": [10.0, 0.5536, 31], "floor": [0.0, 0.0, 0], "n": 56}}}}, "half_effects": [{"effect": -3.2441, "half": "high", "n_c": 23, "n_t": 22, "se": 0.5039, "spec": "F-018: baseline over all control categories"}, {"effect": -1.8333, "half": "low", "n_c": 28, "n_t": 18, "se": 0.5949, "spec": "F-018: baseline over all control categories"}, {"effect": -2.6667, "half": "high", "n_c": 24, "n_t": 21, "se": 0.5862, "spec": "leave-out: routine-manual excluded in both arms"}, {"effect": -2.2632, "half": "low", "n_c": 27, "n_t": 19, "se": 0.5867, "spec": "leave-out: routine-manual excluded in both arms"}, {"effect": -2.6764, "half": "high", "n_c": 27, "n_t": 19, "se": 0.5423, "spec": "leave-out + split grader: baseline H1, outcome H2"}, {"effect": -1.8516, "half": "low", "n_c": 26, "n_t": 21, "se": 0.6173, "spec": "leave-out + split grader: baseline H1, outcome H2"}], "halves": [{"arm": "control", "half": "high", "mean": null, "size": 23, "spec": "F-018: baseline over all control categories", "withheld": true}, {"arm": "AI", "half": "high", "mean": null, "size": 22, "spec": "F-018: baseline over all control categories", "withheld": true}, {"arm": "control", "half": "low", "mean": null, "size": 28, "spec": "F-018: baseline over all control categories", "withheld": true}, {"arm": "AI", "half": "low", "mean": null, "size": 18, "spec": "F-018: baseline over all control categories", "withheld": true}, {"arm": "control", "half": "high", "mean": null, "size": 24, "spec": "leave-out: routine-manual excluded in both arms", "withheld": true}, {"arm": "AI", "half": "high", "mean": null, "size": 21, "spec": "leave-out: routine-manual excluded in both arms", "withheld": true}, {"arm": "control", "half": "low", "mean": null, "size": 27, "spec": "leave-out: routine-manual excluded in both arms", "withheld": true}, {"arm": "AI", "half": "low", "mean": null, "size": 19, "spec": "leave-out: routine-manual excluded in both arms", "withheld": true}, {"arm": "control", "half": "high", "mean": null, "size": 27, "spec": "leave-out + split grader: baseline H1, outcome H2", "withheld": true}, {"arm": "AI", "half": "high", "mean": null, "size": 19, "spec": "leave-out + split grader: baseline H1, outcome H2", "withheld": true}, {"arm": "control", "half": "low", "mean": null, "size": 26, "spec": "leave-out + split grader: baseline H1, outcome H2", "withheld": true}, {"arm": "AI", "half": "low", "mean": null, "size": 21, "spec": "leave-out + split grader: baseline H1, outcome H2", "withheld": true}], "interaction": [{"b_AI": -1.0163, "b_AIxbase": -0.6057, "b_base": 0.6802, "corr_base_y_control": 0.4161, "corr_base_y_treated": 0.0499, "n": 91, "n_c": 51, "n_t": 40, "se_AI": 0.1521, "se_AIxbase": 0.3067, "se_base": 0.1797, "spec": "F-018: baseline over all control categories"}, {"b_AI": -1.0119, "b_AIxbase": -0.0878, "b_base": 0.2309, "corr_base_y_control": 0.156, "corr_base_y_treated": 0.1042, "n": 91, "n_c": 51, "n_t": 40, "se_AI": 0.1587, "se_AIxbase": 0.275, "se_base": 0.1668, "spec": "leave-out: routine-manual excluded in both arms"}, {"b_AI": -1.0821, "b_AIxbase": -0.0012, "b_base": 0.2437, "corr_base_y_control": 0.1711, "corr_base_y_treated": 0.1482, "n": 93, "n_c": 53, "n_t": 40, "se_AI": 0.159, "se_AIxbase": 0.319, "se_base": 0.1695, "spec": "leave-out + split grader: baseline H1, outcome H2"}], "mechanism": [{"arm": "AI", "content": "look up five unemployment rates", "mean_abs_err": 0.2665, "mean_wrong": 0.1364, "n": 44, "n_entries": 5, "n_err": 42, "share_any_wrong": 0.0682, "task": "Q1_B"}, {"arm": "AI", "content": "count shapes in an image", "mean_abs_err": null, "mean_wrong": 2.6591, "n": 44, "n_entries": 4, "n_err": 0, "share_any_wrong": 0.8636, "task": "Q3_B"}, {"arm": "control", "content": "look up five unemployment rates", "mean_abs_err": 0.6527, "mean_wrong": 0.5357, "n": 56, "n_entries": 5, "n_err": 55, "share_any_wrong": 0.25, "task": "Q1_B"}, {"arm": "control", "content": "count shapes in an image", "mean_abs_err": null, "mean_wrong": 0.9464, "n": 56, "n_entries": 4, "n_err": 0, "share_any_wrong": 0.4286, "task": "Q3_B"}], "rules": [{"n": 1, "reason": "the two halves leave out the workers without a complete baseline (4 treated and 3 to 5 control workers, depending on the version); the means by half and arm, set against the arm means, would give the mean score of the workers left out", "rule": "halves", "tables": ["q3b_halves"]}, {"n": 2, "reason": "a group of 1 splits the treated arm; with the other groups\u0027 means it would follow by subtraction from the arm mean", "rule": "small-split", "tables": ["ai_use"]}], "stats": {"Q1_B": {"ns": {"category": "rc", "ceil_c": 0.0357, "ceil_t": 0.0, "effect": 0.9984, "floor_c": 0.4286, "floor_t": 0.0227, "mean_c": 0.0412, "mean_t": 1.0397, "n_c": 56, "n_t": 44, "sd_c": 0.8359, "sd_t": 0.4206, "se": 0.1284, "se_kind": "Welch", "unit_kind": "task"}, "raw": {"category": "rc", "ceil_c": 0.0357, "ceil_t": 0.0, "effect": 4.4448, "floor_c": 0.4286, "floor_t": 0.0227, "mean_c": 2.5893, "mean_t": 7.0341, "n_c": 56, "n_t": 44, "sd_c": 3.2517, "sd_t": 1.9362, "se": 0.5235, "se_kind": "Welch", "unit_kind": "task"}}, "Q3_B": {"ns": {"category": "rm", "ceil_c": 0.5536, "ceil_t": 0.1136, "effect": -1.0262, "floor_c": 0.0, "floor_t": 0.0, "mean_c": -0.0536, "mean_t": -1.0798, "n_c": 56, "n_t": 44, "sd_c": 0.7893, "sd_t": 0.7241, "se": 0.1518, "se_kind": "Welch", "unit_kind": "task"}, "raw": {"category": "rm", "ceil_c": 0.5536, "ceil_t": 0.1136, "effect": -2.47, "floor_c": 0.0, "floor_t": 0.0, "mean_c": 8.2768, "mean_t": 5.8068, "n_c": 56, "n_t": 44, "sd_c": 2.1254, "sd_t": 1.8243, "se": 0.3954, "se_kind": "Welch", "unit_kind": "task"}}}, "transcripts": {"n_mentions_shapes": 11, "n_mentions_unemployment": 11, "n_treated": 44, "n_with_transcript": 13}};</script>
+<script>
+const M = (t, a) => P.mechanism.find(r => r.task === t && r.arm === a);
+const eff = t => P.stats[t].raw.effect;
+document.getElementById('claim').innerHTML =
+  `<b>Q1_B, retrieving five unemployment rates.</b> With AI, ${D.pct(M('Q1_B', 'AI').share_any_wrong)} of workers enter a wrong figure; without, ` +
+  `${D.pct(M('Q1_B', 'control').share_any_wrong)}. The score rises by ${D.f(eff('Q1_B'), 1)} points. ` +
+  `<b>Q3_B, counting shapes in an image.</b> With AI, ${D.pct(M('Q3_B', 'AI').share_any_wrong)} enter a wrong count; without, ` +
+  `${D.pct(M('Q3_B', 'control').share_any_wrong)}. The score falls by ${D.f(Math.abs(eff('Q3_B')), 1)} points. ` +
+  `<span class="fid">F-018</span> <span class="fid">F-022</span>`;
+function wrong() {
+  const c = D.colors(), ts = ['Q1_B', 'Q3_B'], xl = ['Q1_B · retrieval', 'Q3_B · image counting'];
+  const mk = (arm, name, col) => ({ type: 'bar', name: name, x: xl, y: ts.map(t => M(t, arm).share_any_wrong), width: 0.26, marker: { color: col },
+    text: ts.map(t => D.pct(M(t, arm).share_any_wrong)), textposition: 'outside', textfont: { color: c.ink, size: 12 }, cliponaxis: false,
+    customdata: ts.map(t => M(t, arm).n), hovertemplate: name + ': %{y:.0%} of %{customdata} workers<extra></extra>' });
+  D.plot('wrong', [mk('control', 'Control', c.ctrl), mk('AI', 'AI', c.ai)], D.layout({ barmode: 'group', showlegend: false, height: 300,
+    yaxis: D.axis({ range: [0, 1.08], tickformat: '.0%', title: { text: 'Share with a wrong entry' } }), xaxis: D.axis({ showgrid: false }) }));
+}
+function hist() {
+  const c = D.colors(), tr = [], ts = ['Q1_B', 'Q3_B'];
+  const lay = D.layout({ grid: { rows: 1, columns: 2, pattern: 'independent', xgap: 0.14 }, height: 300, showlegend: false, barmode: 'overlay',
+    annotations: [], shapes: [], margin: { l: 50, r: 12, t: 34, b: 40 } });
+  ts.forEach((t, i) => {
+    const a = D.cell(i), d = P.dist[t].raw; let ymax = 0.05;
+    [['control', c.ctrl, 'Control', -0.2], ['AI', c.ai, 'AI', 0.2]].forEach(([arm, col, name, off]) => {
+      const A = d[arm];
+      tr.push({ type: 'bar', xaxis: a.x, yaxis: a.y, x: A.bins.map(b => b[0] + 0.5 + off), y: A.bins.map(b => b[2]), width: 0.36, marker: { color: col },
+        hovertemplate: name + ': %{y:.0%}<extra>' + t + '</extra>' });
+      tr.push({ type: 'bar', xaxis: a.x, yaxis: a.y, x: [-1.2 + off, 11.2 + off], y: [A.floor[1], A.ceil[1]], width: 0.36, marker: { color: col },
+        text: [A.floor[1], A.ceil[1]].map(v => v > 0.03 ? D.pct(v) : ''), textposition: 'outside', textfont: { size: 10.5, color: c.ink },
+        cliponaxis: false, constraintext: 'none', hovertemplate: name + ': %{y:.0%} exactly on the cap<extra>' + t + '</extra>' });
+      ymax = Math.max(ymax, A.floor[1], A.ceil[1], ...A.bins.map(b => b[2]));
+    });
+    lay[a.xa] = D.axis({ range: [-2.3, 12.7], showgrid: false, tickvals: [-1.2, 2.5, 5.5, 8.5, 11.2], ticktext: ['<b>= 0</b>', '2–3', '5–6', '8–9', '<b>= 10</b>'] });
+    lay[a.ya] = D.axis({ tickformat: '.0%', range: [0, ymax * 1.22] });
+    [[-2.2, -0.4], [10.4, 12.6]].forEach(r => lay.shapes.push({ type: 'rect', xref: a.x, yref: a.y + ' domain', x0: r[0], x1: r[1], y0: 0, y1: 1,
+      fillcolor: D.rgba('#808080', 0.10), line: { width: 0 }, layer: 'below' }));
+    lay.annotations.push(D.title(i, '<b>' + t + '</b> · ' + (i ? 'image counting' : 'retrieval')));
+  });
+  D.plot('hist', tr, lay);
+}
+const specs = P.interaction.map(r => r.spec);
+const short = ['Baseline includes the task (as first reported)', 'Task left out of the baseline', 'Left out; baseline and outcome from different graders'];
+const HE = (sp, h) => P.half_effects.find(r => r.spec === sp && r.half === h);
+const meansShown = P.halves.every(r => r.mean !== null);
+function halfEffects() {                 /* public site: the effect within each half, not the four means */
+  const c = D.colors(), tr = [];
+  const lay = D.layout({ grid: { rows: 1, columns: 3, pattern: 'independent', xgap: 0.1 }, height: 300, showlegend: false, annotations: [],
+    margin: { l: 44, r: 12, t: 52, b: 36 } });
+  specs.forEach((sp, i) => {
+    const a = D.cell(i), it = P.interaction[i];
+    [['high', c.third, 'Higher baseline'], ['low', c.fourth, 'Lower baseline']].forEach(([h, col, name]) => {
+      const e = HE(sp, h);
+      tr.push({ type: 'scatter', mode: 'markers+text', xaxis: a.x, yaxis: a.y, x: [name], y: [e.effect], text: [D.s(e.effect, 2)],
+        textposition: 'middle right', textfont: { size: 11, color: c.ink }, cliponaxis: false,
+        error_y: { type: 'data', array: [1.96 * e.se], color: col, thickness: 1.5, width: 0 },
+        marker: { color: col, size: 10, line: { color: c.surface, width: 2 } }, customdata: [[e.n_t, e.n_c]],
+        hovertemplate: name + ': %{y:+.2f} points (%{customdata[0]} with AI, %{customdata[1]} without)<extra></extra>' });
+    });
+    lay[a.xa] = D.axis({ showgrid: false, range: [-0.6, 1.9] });
+    lay[a.ya] = D.axis({ range: [-5, 0.5], zeroline: true, zerolinecolor: c.axis, title: { text: i === 0 ? 'AI effect on the Q3_B score (points)' : '' }, showticklabels: i === 0 });
+    lay.annotations.push(D.title(i, '<b>' + short[i] + '</b><br><span style="font-size:10.5px">AI × baseline ' + D.s(it.b_AIxbase, 2) + ' (SE ' + D.f(it.se_AIxbase, 2) + ')</span>',
+      { font: { size: 11, color: c.ink } }));
+  });
+  D.plot('halves', tr, lay);
+}
+function halves() {
+  if (!meansShown) return halfEffects();
+  const c = D.colors(), tr = [];
+  const lay = D.layout({ grid: { rows: 1, columns: 3, pattern: 'independent', xgap: 0.1 }, height: 320, showlegend: false, annotations: [],
+    margin: { l: 44, r: 12, t: 52, b: 36 } });
+  specs.forEach((sp, i) => {
+    const a = D.cell(i), it = P.interaction[i];
+    [['high', c.third, 'Higher baseline'], ['low', c.fourth, 'Lower baseline']].forEach(([h, col, name]) => {
+      const g = arm => P.halves.find(r => r.spec === sp && r.half === h && r.arm === arm);
+      const y = [g('control').mean, g('AI').mean];
+      tr.push({ type: 'scatter', mode: 'lines+markers+text', xaxis: a.x, yaxis: a.y, x: ['Without AI', 'With AI'], y: y,
+        text: y.map(v => D.f(v, 2)), textposition: h === 'high' ? 'top center' : 'bottom center', textfont: { size: 11, color: c.ink },
+        line: { color: col, width: 2 }, marker: { color: col, size: 9, line: { color: c.surface, width: 2 } }, cliponaxis: false,
+        customdata: [g('control').size, g('AI').size], hovertemplate: name + ', %{x}: %{y:.2f} (%{customdata} workers)<extra></extra>' });
+    });
+    lay[a.xa] = D.axis({ showgrid: false, range: [-0.35, 1.35] });
+    lay[a.ya] = D.axis({ range: [4.5, 10], title: { text: i === 0 ? 'Mean Q3_B score' : '' }, showticklabels: i === 0 });
+    lay.annotations.push(D.title(i, '<b>' + short[i] + '</b><br><span style="font-size:10.5px">AI × baseline ' + D.s(it.b_AIxbase, 2) + ' (SE ' + D.f(it.se_AIxbase, 2) + ')</span>',
+      { font: { size: 11, color: c.ink } }));
+  });
+  D.plot('halves', tr, lay);
+}
+D.onRender(() => { wrong(); hist(); halves(); });
+const SS = (r, k) => P.stats[r.task].raw[k + (r.arm === 'AI' ? '_t' : '_c')];
+D.table('tm', [{ label: 'Task', fmt: r => r.task + ' — ' + r.content }, { label: 'Arm', fmt: r => r.arm === 'AI' ? 'With AI' : 'Control' },
+  { label: 'Graded workers', num: true, fmt: r => SS(r, 'n') }, { label: 'Mean score of the graded workers', num: true, fmt: r => D.f(SS(r, 'mean'), 2) },
+  { label: 'Answer tables read', k: 'n', num: true },
+  { label: 'Any wrong entry, share of the tables read', num: true, fmt: r => D.pct(r.share_any_wrong) },
+  { label: 'Wrong entries per table read', num: true, fmt: r => D.f(r.mean_wrong, 2) + ' of ' + r.n_entries }], P.mechanism);
+document.getElementById('hsrc').innerHTML = (meansShown
+  ? 'Mean Q3_B score, in rubric points, for workers above and below the median of a baseline skill score, without and with AI.'
+  : 'AI effect on the Q3_B score — mean with AI minus mean without, in rubric points, ±1.96 standard errors — among workers above and below the median of a baseline skill score.') +
+  ' A worker\'s baseline is the mean of that worker\'s scores on tasks done without AI. In the first version the baseline of a control worker ' +
+  'includes Q3_B itself. Source: <code>dash/q3b_half_effects</code>, <code>dash/q3b_halves</code>, <code>dash/q3b_interaction</code>.';
+(function () { const r = P.rules.find(x => x.rule === 'halves'); if (!r) return; const wh = document.getElementById('wh'); wh.hidden = false;
+  wh.innerHTML = '<b>Not shown on the public site:</b> the four mean scores by baseline half and arm. ' + D.esc(r.reason.charAt(0).toUpperCase() + r.reason.slice(1)) +
+    '. The effect within each half is shown instead. See the disclosure rule on the Methods page.'; })();
+D.table('thalf', [{ label: 'Baseline', fmt: r => short[specs.indexOf(r.spec)], w: 220 }, { label: 'Half', fmt: r => r.half === 'high' ? 'Higher baseline' : 'Lower baseline' },
+  { label: 'Workers: AI / control', num: true, fmt: r => r.n_t + ' / ' + r.n_c },
+  { label: 'AI effect, points (SE)', num: true, fmt: r => D.s(r.effect, 2) + ' (' + D.f(r.se, 2) + ')' }], P.half_effects);
+(function () {
+  const u = t => P.ai_use.find(r => r.task === t), a = u('Q3_B'), b = u('Q1_B');
+  document.getElementById('cuse').innerHTML =
+    `AI use was coded for ${a.n_coded} of the ${a.n_treated} treated workers. Among those, ${a.n_used} used AI on the image task ` +
+    `(${D.pct(a.n_used / a.n_coded)}) and ${b.n_used} on the retrieval task (${D.pct(b.n_used / b.n_coded)}). ` +
+    `The other ${a.n_treated - a.n_coded} treated workers were never coded, so the share of all treated workers who used AI on the image task ` +
+    `lies somewhere between ${D.pct(a.n_used / a.n_treated)} and ${D.pct((a.n_used + a.n_treated - a.n_coded) / a.n_treated)}.`;
+})();
+if (P.ai_use.some(r => r.withheld))
+  document.getElementById('whuse').textContent = 'Mean scores by AI use are not shown: one group has fewer than ' +
+    'three workers, and its mean could be worked out from the others.';
+D.table('tuse', [{ label: 'Task', k: 'task' }, { label: 'Group', k: 'group' }, { label: 'Workers', k: 'n', num: true },
+  { label: 'Mean score (points)', num: true, fmt: r => r.withheld ? 'not shown' : D.f(r.mean_score, 2) }], P.ai_use);
+(function () {
+  const o = P.interaction[0], l = P.interaction[1];
+  document.getElementById('cint').innerHTML =
+    `As first reported, the loss looked larger for more skilled workers (AI × baseline ${D.s(o.b_AIxbase, 2)}, SE ${D.f(o.se_AIxbase, 2)}). ` +
+    `In that version a control worker's baseline contained the Q3_B score itself. With the task left out of everyone's baseline the ` +
+    `interaction is ${D.s(l.b_AIxbase, 2)} (SE ${D.f(l.se_AIxbase, 2)}): the loss is ${D.f(Math.abs(HE(l.spec, 'high').effect), 1)} points in the higher-baseline half and ` +
+    `${D.f(Math.abs(HE(l.spec, 'low').effect), 1)} in the lower, a difference well inside its standard error.`;
+})();
+D.table('tint', [{ label: 'Baseline', fmt: r => short[specs.indexOf(r.spec)], w: 220 }, { label: 'Workers: AI / control', num: true, fmt: r => r.n_t + ' / ' + r.n_c },
+  { label: 'AI effect, ns (SE)', num: true, fmt: r => D.s(r.b_AI, 2) + ' (' + D.f(r.se_AI, 2) + ')' },
+  { label: 'AI × baseline (SE)', num: true, fmt: r => D.s(r.b_AIxbase, 2) + ' (' + D.f(r.se_AIxbase, 2) + ')' },
+  { label: 'Corr(baseline, score): control / treated', num: true, fmt: r => D.f(r.corr_base_y_control, 2) + ' / ' + D.f(r.corr_base_y_treated, 2) }], P.interaction);
+</script>
+<script>D.start();</script>
+</body>
+</html>

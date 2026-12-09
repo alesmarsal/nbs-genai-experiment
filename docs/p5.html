@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tasks and domains — Generative AI at a central bank</title>
+<link rel="stylesheet" href="static/dash.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="static/dash.js"></script>
+</head>
+<body>
+<div class="wip" role="note">⚠ Work in progress — results under revision, not for citation</div>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+  <div class="brand">Generative AI at a central bank<small>Field experiment — working results</small></div>
+<div class="group">Story</div>  <a href="index.html" class="">Overview</a>
+  <a href="p0.html" class="">Data map</a>
+  <a href="grades.html" class="">Grade distributions</a>
+  <a href="p1.html" class="">The ruler</a>
+  <a href="p2.html" class="">Mean effects</a>
+  <a href="p3.html" class="">Distribution</a>
+  <a href="p4.html" class="">Worker margin</a>
+  <a href="p5.html" class="on">Tasks and domains</a>
+  <a href="p6.html" class="">Mechanism pair</a>
+  <a href="p7.html" class="">Beliefs and experience</a>
+<div class="group">Reference</div>  <a href="methods.html" class="">Methods</a>
+  <a href="changelog.html" class="">Changelog</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Tasks and domains</h1>
+<span class="pill ok">✓ checks pass</span>  </header>
+<p class="lede">Where AI's effect clearly differs: from one task to the next, and from one specialist domain to
+the next.</p>
+<div class="card">
+  <h2>General tasks</h2>
+  <p class="claim" id="c1"></p>
+  <div class="tabs" data-tabs="p5t"><span class="lab">Alternatives</span>
+    <button class="on" data-tab="raw">Rubric points</button><button data-tab="ns">Normalised score</button></div>
+  <div data-pane="p5t:raw" class="on"><div id="fraw" class="plot tall"></div></div>
+  <div data-pane="p5t:ns"><div id="fns" class="plot tall"></div></div>
+  <p class="source">Each dot is the mean score with AI minus the mean score without, sorted; bars are ±1.96
+  standard errors. Source: <code>dash/stats</code>, equal to <code>session2/s21_task_betas</code>
+  <span class="fid">F-024</span>.</p>
+  <details class="tv"><summary>Table view</summary><div id="ttask"></div></details>
+</div>
+<div class="card">
+  <h2>Specialist domains</h2>
+  <p class="claim" id="c2"></p>
+  <div class="tabs" data-tabs="p5b"><span class="lab">Alternatives</span>
+    <button class="on" data-tab="six">All six blocks</button>
+    <button data-tab="five">Without “HR and others”</button>
+    <button data-tab="ps">P(treated &gt; control) + ½ P(tie)</button></div>
+  <div data-pane="p5b:six" class="on"><div id="b6" class="plot"></div><p class="source" id="q6"></p></div>
+  <div data-pane="p5b:five">
+    <div class="note explore"><b>Interpretation pending.</b> The “HR and others” block is six workers whose
+    second-stage tasks were general bank tasks (a job posting and an interview guide), not tasks from a specialist
+    domain. Both versions are shown; which one the paper states has not been decided.
+    <span class="fid">F-028</span></div>
+    <div id="b5" class="plot"></div><p class="source" id="q5"></p></div>
+  <div data-pane="p5b:ps">
+    <div class="note explore"><b>Exploratory.</b> The chance that a randomly chosen treated score in a block exceeds
+    a randomly chosen control score, with a tie counted as half: P(treated &gt; control) + ½ P(tie). It uses only the
+    order of the scores. Not recorded in the results ledger as a finding. <span class="fid">F-038</span></div>
+    <div id="bp" class="plot"></div>
+    <p class="source" id="ties"></p></div>
+  <p class="source">Block effect: mean with AI minus mean without, in standard deviations of the block's control
+  group; bars are ±1.96 standard errors. Source: <code>dash/blocks</code>, <code>dash/blocks_q</code>.</p>
+  <details class="tv"><summary>Table view</summary><div id="tblock"></div></details>
+  <div class="caveats">Caveats
+    <ul>
+      <li>Blocks are small (6 to 23 workers) and are not randomly staffed: a block's effect mixes what its tasks
+      are with who works there.</li>
+      <li>Specialist scores exist only as the mean of two graders, so grader agreement cannot be checked for
+      them.</li>
+      <li>The mapping from the bank's units to blocks is provisional. The working paper describes five blocks; the
+      task folders carry seven labels.</li>
+      <li>Within a domain, whether AI helps stronger specialists more cannot be told at these sample sizes.</li>
+    </ul>
+  </div>
+</div>
+  <footer class="page">
+    Built 2026-12-09 · analysis commit <code>a95928f</code> ·
+Work in progress — results under revision, not for citation  </footer>
+</main>
+</div>
+<script>const P = {"block_label": {"economics": "Economics", "finance": "Finance", "hr_other": "HR and others", "it": "IT", "supervision_law": "Supervision (law)", "supervision_math": "Supervision (quantitative)"}, "blocks": [{"block": "economics", "effect": 0.7321, "generalist_substitute": false, "min_cell": 7, "n": 34, "n_c": 17, "n_pairs": 289, "n_t": 17, "n_ties": 2, "n_wins": 186, "p_strict": 0.6436, "p_superiority": 0.6471, "p_tie": 0.0069, "se": 0.4032, "workers": 17}, {"block": "finance", "effect": 3.6949, "generalist_substitute": false, "min_cell": 3, "n": 16, "n_c": 8, "n_pairs": 64, "n_t": 8, "n_ties": 1, "n_wins": 58, "p_strict": 0.9062, "p_superiority": 0.9141, "p_tie": 0.0156, "se": 0.8601, "workers": 8}, {"block": "hr_other", "effect": 2.0564, "generalist_substitute": true, "min_cell": 2, "n": 12, "n_c": 6, "n_pairs": 36, "n_t": 6, "n_ties": 1, "n_wins": 34, "p_strict": 0.9444, "p_superiority": 0.9583, "p_tie": 0.0278, "se": 0.5002, "workers": 6}, {"block": "it", "effect": 3.2009, "generalist_substitute": false, "min_cell": 5, "n": 34, "n_c": 17, "n_pairs": 289, "n_t": 17, "n_ties": 2, "n_wins": 281, "p_strict": 0.9723, "p_superiority": 0.9758, "p_tie": 0.0069, "se": 0.3161, "workers": 17}, {"block": "supervision_law", "effect": 1.0058, "generalist_substitute": false, "min_cell": 11, "n": 46, "n_c": 23, "n_pairs": 529, "n_t": 23, "n_ties": 13, "n_wins": 376, "p_strict": 0.7108, "p_superiority": 0.7231, "p_tie": 0.0246, "se": 0.3515, "workers": 23}, {"block": "supervision_math", "effect": 1.4614, "generalist_substitute": false, "min_cell": 3, "n": 20, "n_c": 10, "n_pairs": 100, "n_t": 10, "n_ties": 5, "n_wins": 74, "p_strict": 0.74, "p_superiority": 0.765, "p_tie": 0.05, "se": 0.7581, "workers": 10}], "blocks_q": [{"Q": 36.5655, "df": 5, "k": 6, "max_effect": 3.6949, "min_effect": 0.7321, "p": 0.0, "version": "all six blocks (F-021)", "weighted_mean": 1.9283}, {"Q": 36.4904, "df": 4, "k": 5, "max_effect": 3.6949, "min_effect": 0.7321, "p": 0.0, "version": "without hr_other", "weighted_mean": 1.9096}], "category": {"Q1_A": "rc", "Q1_B": "rc", "Q2_A": "nc", "Q2_B": "nc", "Q3_A": "rm", "Q3_B": "rm", "Q4_A": "nm", "Q4_B": "nm", "Q5_A": "a", "Q5_B": "a", "Q6_A": "lm", "Q6_B": "lm", "Q7_A": "ic", "Q7_B": "ic"}, "category_label": {"a": "Analytical", "ic": "Communication", "lm": "Leadership / management", "nc": "Non-routine cognitive", "nm": "Non-routine manual", "rc": "Routine cognitive", "rm": "Routine manual"}, "category_order": ["rc", "rm", "nc", "nm", "a", "lm", "ic"], "category_short": {"a": "Analytical", "ic": "Communic.", "lm": "Leadership", "nc": "Non-rout. cog.", "nm": "Non-rout. man.", "rc": "Routine cog.", "rm": "Routine man."}, "effects": [{"category": "rc", "effect": 2.3279, "n_c": 44, "n_t": 56, "scale": "raw", "se": 0.4026, "unit": "Q1_A"}, {"category": "nc", "effect": 2.9627, "n_c": 44, "n_t": 56, "scale": "raw", "se": 0.3861, "unit": "Q2_A"}, {"category": "rm", "effect": 0.1055, "n_c": 44, "n_t": 56, "scale": "raw", "se": 0.4959, "unit": "Q3_A"}, {"category": "nm", "effect": 3.7744, "n_c": 44, "n_t": 56, "scale": "raw", "se": 0.3458, "unit": "Q4_A"}, {"category": "a", "effect": -0.0942, "n_c": 44, "n_t": 56, "scale": "raw", "se": 0.4051, "unit": "Q5_A"}, {"category": "lm", "effect": 3.7952, "n_c": 40, "n_t": 52, "scale": "raw", "se": 0.4532, "unit": "Q6_A"}, {"category": "ic", "effect": 3.4903, "n_c": 44, "n_t": 56, "scale": "raw", "se": 0.5311, "unit": "Q7_A"}, {"category": "rc", "effect": 4.4448, "n_c": 56, "n_t": 44, "scale": "raw", "se": 0.5235, "unit": "Q1_B"}, {"category": "nc", "effect": 2.9131, "n_c": 56, "n_t": 44, "scale": "raw", "se": 0.474, "unit": "Q2_B"}, {"category": "rm", "effect": -2.47, "n_c": 56, "n_t": 44, "scale": "raw", "se": 0.3954, "unit": "Q3_B"}, {"category": "nm", "effect": 4.4927, "n_c": 56, "n_t": 44, "scale": "raw", "se": 0.473, "unit": "Q4_B"}, {"category": "a", "effect": 5.414, "n_c": 56, "n_t": 44, "scale": "raw", "se": 0.7724, "unit": "Q5_B"}, {"category": "lm", "effect": 3.4821, "n_c": 56, "n_t": 44, "scale": "raw", "se": 0.4036, "unit": "Q6_B"}, {"category": "ic", "effect": 2.3661, "n_c": 56, "n_t": 44, "scale": "raw", "se": 0.4669, "unit": "Q7_B"}, {"category": "rc", "effect": 0.8088, "n_c": 44, "n_t": 56, "scale": "ns", "se": 0.1361, "unit": "Q1_A"}, {"category": "nc", "effect": 1.4068, "n_c": 44, "n_t": 56, "scale": "ns", "se": 0.18, "unit": "Q2_A"}, {"category": "rm", "effect": -0.3815, "n_c": 44, "n_t": 56, "scale": "ns", "se": 0.1685, "unit": "Q3_A"}, {"category": "nm", "effect": 1.8621, "n_c": 44, "n_t": 56, "scale": "ns", "se": 0.1651, "unit": "Q4_A"}, {"category": "a", "effect": 0.0195, "n_c": 44, "n_t": 56, "scale": "ns", "se": 0.1037, "unit": "Q5_A"}, {"category": "lm", "effect": 1.6679, "n_c": 40, "n_t": 52, "scale": "ns", "se": 0.1824, "unit": "Q6_A"}, {"category": "ic", "effect": 1.7741, "n_c": 44, "n_t": 56, "scale": "ns", "se": 0.1565, "unit": "Q7_A"}, {"category": "rc", "effect": 0.9984, "n_c": 56, "n_t": 44, "scale": "ns", "se": 0.1284, "unit": "Q1_B"}, {"category": "nc", "effect": 0.8143, "n_c": 56, "n_t": 44, "scale": "ns", "se": 0.1415, "unit": "Q2_B"}, {"category": "rm", "effect": -1.0262, "n_c": 56, "n_t": 44, "scale": "ns", "se": 0.1518, "unit": "Q3_B"}, {"category": "nm", "effect": 1.7865, "n_c": 56, "n_t": 44, "scale": "ns", "se": 0.1951, "unit": "Q4_B"}, {"category": "a", "effect": 0.8586, "n_c": 56, "n_t": 44, "scale": "ns", "se": 0.1195, "unit": "Q5_B"}, {"category": "lm", "effect": 2.0024, "n_c": 56, "n_t": 44, "scale": "ns", "se": 0.1857, "unit": "Q6_B"}, {"category": "ic", "effect": 1.548, "n_c": 56, "n_t": 44, "scale": "ns", "se": 0.1887, "unit": "Q7_B"}], "grader_label": {"H1": "H1", "H2": "H2", "H3": "H3 (reconstructed, Q6_A only)", "ai_mean": "AI mean", "all_mean": "All-grader mean", "human_mean": "Human mean (primary)"}, "pools": [{"label": "Routine cognitive (pooled twins)", "twins": ["Q1_A", "Q1_B"], "unit": "pool_rc"}, {"label": "Routine manual (pooled twins)", "twins": ["Q3_A", "Q3_B"], "unit": "pool_rm"}, {"label": "Non-routine cognitive (pooled twins)", "twins": ["Q2_A", "Q2_B"], "unit": "pool_nc"}, {"label": "Non-routine manual (pooled twins)", "twins": ["Q4_A", "Q4_B"], "unit": "pool_nm"}, {"label": "Analytical (pooled twins)", "twins": ["Q5_A", "Q5_B"], "unit": "pool_a"}, {"label": "Leadership / management (pooled twins)", "twins": ["Q6_A", "Q6_B"], "unit": "pool_lm"}, {"label": "Communication (pooled twins)", "twins": ["Q7_A", "Q7_B"], "unit": "pool_ic"}], "tasks": ["Q1_A", "Q2_A", "Q3_A", "Q4_A", "Q5_A", "Q6_A", "Q7_A", "Q1_B", "Q2_B", "Q3_B", "Q4_B", "Q5_B", "Q6_B", "Q7_B"]};</script>
+<script>
+const E = sc => P.effects.filter(r => r.scale === sc).slice().sort((a, b) => b.effect - a.effect);
+const lab = r => r.unit + ' — ' + P.category_label[r.category];
+(function () {
+  const r = E('raw'), top = r[0], bot = r[r.length - 1], pos = r.filter(x => x.effect > 0).length;
+  document.getElementById('c1').innerHTML =
+    `AI raises the mean score on ${pos} of ${r.length} general tasks, and by very different amounts: from ` +
+    `${D.s(top.effect, 1)} points on ${top.unit} to ${D.s(bot.effect, 1)} on ${bot.unit}, on a ten-point rubric. ` +
+    `<span class="fid">F-013</span> <span class="fid">F-018</span> <span class="fid">F-022</span>`;
+  const b = P.blocks, q = P.blocks_q.find(x => x.k === 6);
+  document.getElementById('c2').innerHTML =
+    `On specialist work, gains run from ${D.s(q.min_effect, 1)} to ${D.s(q.max_effect, 1)} control standard deviations ` +
+    `across ${b.length} blocks, and the blocks do not gain equally (Cochran's Q = ${D.f(q.Q, 1)} on ${q.df} degrees of freedom, p ${q.p < 0.001 ? '< .001' : '= ' + D.p(q.p)}). ` +
+    `<span class="fid">F-021</span> <span class="fid">F-028</span>`;
+})();
+function taskForest(id, sc) {
+  D.forest(id, E(sc).map(r => ({ label: lab(r), v: r.effect, lo: r.effect - 1.96 * r.se, hi: r.effect + 1.96 * r.se,
+    extra: 'n = ' + r.n_t + ' with AI, ' + r.n_c + ' without' })),
+    { xtitle: sc === 'raw' ? 'AI effect, rubric points' : 'AI effect, normalised score units', nd: 2 });
+}
+const blk = keep => P.blocks.filter(keep).slice().sort((a, b) => b.effect - a.effect);
+const blab = r => P.block_label[r.block] + (r.generalist_substitute ? ' (general tasks)' : '') + ' · ' + r.workers + ' workers';
+function blockForest(id, rows) {
+  D.forest(id, rows.map(r => ({ label: blab(r), v: r.effect, lo: r.effect - 1.96 * r.se, hi: r.effect + 1.96 * r.se,
+    extra: 'smallest arm × set cell: ' + r.min_cell })), { xtitle: 'AI effect, block control standard deviations', nd: 2 });
+}
+function qline(id, k) {
+  const q = P.blocks_q.find(x => x.k === k);
+  document.getElementById(id).textContent = `Equal gains across the ${k} blocks: Q = ${D.f(q.Q, 2)} on ${q.df} degrees of freedom, ` +
+    `p ${q.p < 0.001 ? '< .001' : '= ' + D.p(q.p)}; range ${D.s(q.min_effect, 2)} to ${D.s(q.max_effect, 2)}.`;
+}
+function psup() {
+  const c = D.colors(), rows = blk(() => true).sort((a, b) => b.p_superiority - a.p_superiority);
+  D.plot('bp', [{ type: 'scatter', mode: 'markers', y: rows.map(blab), x: rows.map(r => r.p_superiority),
+    marker: { color: c.ai, size: 10, line: { color: c.surface, width: 2 } },
+    customdata: rows.map(r => [r.n_wins, r.n_ties, r.n_pairs]),
+    hovertemplate: '<b>%{y}</b><br>P(treated > control) + ½ P(tie) = %{x:.2f}<br>%{customdata[0]} wins and %{customdata[1]} ties in %{customdata[2]} pairs<extra></extra>' }],
+    D.layout({ showlegend: false, height: 300, margin: { l: 10, r: 24, t: 10, b: 46 },
+      shapes: [{ type: 'line', x0: 0.5, x1: 0.5, yref: 'paper', y0: 0, y1: 1, line: { color: c.axis, width: 1 } }],
+      xaxis: D.axis({ range: [0, 1], title: { text: 'P(treated > control) + ½ P(tie); 0.5 means no difference' } }),
+      yaxis: D.axis({ autorange: 'reversed', showgrid: false, showline: false, tickfont: { color: c.ink, size: 12 } }) }));
+}
+D.onRender(() => { taskForest('fraw', 'raw'); taskForest('fns', 'ns'); blockForest('b6', blk(() => true));
+  blockForest('b5', blk(r => !r.generalist_substitute)); psup(); });
+qline('q6', 6); qline('q5', 5);
+document.getElementById('ties').textContent = 'Pairs are every treated score set against every control score of the same block. ' +
+  P.blocks.reduce((a, r) => a + r.n_ties, 0) + ' of the ' + P.blocks.reduce((a, r) => a + r.n_pairs, 0).toLocaleString('en-US') +
+  ' pairs are ties; the table gives strict wins and ties by block.';
+const both = P.tasks.map(u => ({ u: u, r: P.effects.find(x => x.unit === u && x.scale === 'raw'), n: P.effects.find(x => x.unit === u && x.scale === 'ns') }));
+D.table('ttask', [{ label: 'Task', k: 'u' }, { label: 'Category', fmt: r => P.category_label[r.r.category] },
+  { label: 'n: AI / control', num: true, fmt: r => r.r.n_t + ' / ' + r.r.n_c },
+  { label: 'Effect, points (SE)', num: true, fmt: r => D.s(r.r.effect, 2) + ' (' + D.f(r.r.se, 2) + ')' },
+  { label: 'Effect, ns (SE)', num: true, fmt: r => D.s(r.n.effect, 2) + ' (' + D.f(r.n.se, 2) + ')' }], both);
+D.table('tblock', [{ label: 'Block', fmt: r => P.block_label[r.block] + (r.generalist_substitute ? ' (general tasks)' : '') },
+  { label: 'Workers', k: 'workers', num: true }, { label: 'Scores: AI / control', num: true, fmt: r => r.n_t + ' / ' + r.n_c },
+  { label: 'Smallest arm × set cell', k: 'min_cell', num: true },
+  { label: 'Effect, block SD (SE)', num: true, fmt: r => D.s(r.effect, 2) + ' (' + D.f(r.se, 2) + ')' },
+  { label: 'P(treated > control) + ½ P(tie)', num: true, fmt: r => D.f(r.p_superiority, 3) },
+  { label: 'Strict wins / ties / pairs', num: true, fmt: r => r.n_wins + ' / ' + r.n_ties + ' / ' + r.n_pairs }], blk(() => true));
+</script>
+<script>D.start();</script>
+</body>
+</html>
