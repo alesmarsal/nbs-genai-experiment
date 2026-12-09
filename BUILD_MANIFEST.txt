@@ -1,28 +1,28 @@
 BUILD MANIFEST — public results site (generative AI at a central bank)
 build date        2026-12-09
-analysis commit   a95928f  (private repository; never published)
+analysis commit   20a9011  (private repository; never published)
 built by          Code/dashboard/freeze_public.py from tables written by the analysis pipeline
-status            FIRST BUILD — NOT YET PUSHED. Awaits the audit and the director's go-ahead.
+status            rebuild of a published site
 
 WHAT THIS BUILD CONTAINS
   Aggregate tables only: counts, means, shares, quantiles and score distributions by task,
   grader and experimental arm. No row about an individual. No free text. No names.
 
-BUILT FILES (15 files, 545,416 bytes)
+BUILT FILES (15 files, 620,320 bytes)
   file                                   bytes  sha256        tables embedded
   docs/.nojekyll                             0  e3b0c44298fc  (no data)
-  docs/changelog.html                   37,062  9909230f53e2  ai_use, attrition, belief_gaps, beliefs, blocks, blocks_q, data_map, floors, grade_coverage, kappa_ladder, mean_dca, mechanism, q3b_half_effects, q3b_halves, q3b_interaction, qte, qte_counts, stats, var_decomp, withheld
-  docs/grades.html                     264,254  d58ed2b50f0f  agreement, dist, ecdf, kde, qte, stats, withheld
-  docs/index.html                        6,806  cad63b8831ac  blocks, data_map, grade_coverage, kappa_ladder, mean_dca, mechanism, qte_counts, stats, withheld
-  docs/methods.html                     15,619  71b2b99d91d7  agreement, data_map, disclosure_audit, grade_coverage, withheld
-  docs/p0.html                          12,401  ee327530d651  data_map, grade_coverage, withheld
-  docs/p1.html                          28,565  39e01527cb97  ecdf, floors, stats, withheld
-  docs/p2.html                          20,280  5022a831c8be  kappa_ladder, mean_dca, stats, withheld
-  docs/p3.html                          44,945  c359df50caa5  censoring, ecdf, qte, qte_counts, stats, withheld
-  docs/p4.html                          21,229  b70ea507f38d  var_decomp, variance_by_category, variance_test, withheld
-  docs/p5.html                          16,487  eb05da748e5e  blocks, blocks_q, stats, withheld
-  docs/p6.html                          24,778  1485ea9a7fc9  ai_use, dist, mechanism, mechanism_transcripts, q3b_half_effects, q3b_halves, q3b_interaction, stats, withheld
-  docs/p7.html                          35,771  09e525e68f22  attrition, belief_gaps, beliefs, wave_evidence, withheld
+  docs/changelog.html                   37,800  b9a6fc7dec6a  ai_use, attrition, belief_gaps, beliefs, blocks, blocks_q, data_map, floors, grade_coverage, kappa_ladder, mean_dca, mechanism, q3b_half_effects, q3b_halves, q3b_interaction, qte, qte_counts, stats, var_decomp, withheld
+  docs/grades.html                     341,038  81c41e9327ad  agreement, dist, ecdf, kde, qte, stats, withheld
+  docs/index.html                        6,806  326ca57701e4  blocks, data_map, grade_coverage, kappa_ladder, mean_dca, mechanism, qte_counts, stats, withheld
+  docs/methods.html                     14,823  194adb1d92b3  agreement, data_map, disclosure_audit, grade_coverage, withheld
+  docs/p0.html                          12,401  30cf07f2bde2  data_map, grade_coverage, withheld
+  docs/p1.html                          28,565  a0620675d868  ecdf, floors, stats, withheld
+  docs/p2.html                          19,919  754d5aca2cac  kappa_ladder, mean_dca, stats, withheld
+  docs/p3.html                          44,945  de0f38f54654  censoring, ecdf, qte, qte_counts, stats, withheld
+  docs/p4.html                          21,229  dbb178a6cae2  var_decomp, variance_by_category, variance_test, withheld
+  docs/p5.html                          16,487  ce088c091844  blocks, blocks_q, stats, withheld
+  docs/p6.html                          24,853  e1f2df3d2795  ai_use, dist, mechanism, mechanism_transcripts, q3b_half_effects, q3b_halves, q3b_interaction, stats, withheld
+  docs/p7.html                          34,235  8ee6e36e61c2  attrition, belief_gaps, beliefs, wave_evidence, withheld
   docs/static/dash.css                   8,861  16e2357eca44  (no data)
   docs/static/dash.js                    8,358  ac919b472317  (no data)
   BUILD_MANIFEST.txt                 this file
@@ -67,7 +67,7 @@ DATA TABLES EMBEDDED (30) — every one is an aggregate table written by a pipel
       what:    coverage of each data layer
       pages:   changelog, index, methods, p0
       columns: layer, what, n, n_arm_A, n_arm_B, n_unlinked, source, note, arm_A_total, arm_B_total
-  disclosure_audit  [data/derived/dash/disclosure_audit.parquet]  12 rows x 3 columns
+  disclosure_audit  [data/derived/dash/disclosure_audit.parquet]  11 rows x 3 columns
       what:    result of the subtraction audit
       pages:   methods
       columns: what, value, note
@@ -147,36 +147,38 @@ DATA TABLES EMBEDDED (30) — every one is an aggregate table written by a pipel
       what:    agreement between the two sources of the pre-task item
       pages:   p7
       columns: wave, n_both, n_equal, corr, n_differ, min_gap, max_gap
-  withheld  [data/derived/dash/withheld.parquet]  62 rows x 5 columns
+  withheld  [data/derived/dash/withheld.parquet]  4 rows x 5 columns
       what:    what the public site leaves empty, and why
       pages:   changelog, grades, index, methods, p0, p1, p2, p3, p4, p5, p6, p7
       columns: table, where, columns, rule, reason
 
 PUBLIC NUMBERS TRACKED FOR THE CHANGELOG: 264 itemised, plus a fingerprint of all embedded numbers for each of 11 pages
-  First build: there is no earlier public build to compare with.
+  Changed since the last published build: 4
+    all 37,369 numbers embedded in the page “Grade distributions”: fingerprint b1bd9e138cf7 -> fingerprint e98217a0dd88  [F-040]
+    all 29 numbers embedded in the page “Methods”: fingerprint 3171d06dcacc -> fingerprint fdb45f4df619  [F-040]
+    all 225 numbers embedded in the page “Mean effects”: fingerprint 2a752d3f7789 -> fingerprint 6647204f9740  [F-040]
+    all 450 numbers embedded in the page “Beliefs and experience”: fingerprint efd8e14cd9aa -> fingerprint a52f45c37662  [F-040]
 
 DISCLOSURE CHECK — run on the built files and on every other file in the folder, before writing
     ok   positive control: all 2877 roster name cells with a scannable name are detected (285 distinct name tokens; 20 cells hold only titles or tokens under 3 letters)
     ok   positive control: all 165 access IDs are detected
     ..   2 roster tokens shorter than 3 letters cannot be scanned as words (known limit)
-    ok   16 files, 545,522 bytes: no roster name, access ID, e-mail address, identifier field name or local path
+    ok   16 files, 620,426 bytes: no roster name, access ID, e-mail address, identifier field name or local path
     ok   12 built pages: banner, noindex, build date, one analysis commit, passing checks, no private link, no external address but the chart library
-    ok   embedded data: no identifier key, no text value over 400 characters (longest 373), no mean over fewer than 3 workers
-    ok   subtraction audit: 334 published means, effects and gaps in 29 tables, each traced to the workers behind it; no combination leaves a sum over fewer than 5 workers (786 small groups tested, 6 publication rules applied)
+    ok   embedded data: no identifier key, no text value over 400 characters (longest 358), no mean over fewer than 3 workers
+    ok   subtraction audit: 402 published means, effects and gaps in 29 tables, each traced to the workers behind it; no combination leaves a sum over fewer than 3 workers (113 small groups tested, 3 publication rules applied)
     ok   12 built pages embed exactly what the current tables and publication rules produce
   RESULT: PASS
 
-GROUPS OF FEWER THAN 5 WORKERS THAT APPEAR ON A PAGE (16)
+GROUPS OF FEWER THAN 5 WORKERS THAT APPEAR ON A PAGE (13)
   A count is shown; a mean is shown only for 3 or more workers. Where such a group is one part of a
   split of an arm, the means of all parts are withheld, so that none follows by subtraction.
   docs/methods.html: .rules[0] — n = 1; no mean shown
-  docs/methods.html: .rules[2] — n = 1; no mean shown
-  docs/methods.html: .rules[..] — n = 1; no mean shown
-  docs/methods.html: .rules[..] — n = 2; no mean shown
+  docs/methods.html: .rules[1] — n = 1; no mean shown
+  docs/methods.html: .rules[2] — n = 2; no mean shown
   docs/p0.html: what=scores that average three grades — n = 0; no mean shown
   docs/p0.html: what=all 14 generalist answers as text — n = 0; no mean shown
   docs/p2.html: .rules[0] — n = 1; no mean shown
-  docs/p2.html: .rules[1] — n = 1; no mean shown
   docs/p5.html: block=finance — min_cell = 3; no mean shown
   docs/p5.html: block=hr_other — min_cell = 2; no mean shown
   docs/p5.html: block=supervision_math — min_cell = 3; no mean shown
@@ -184,27 +186,22 @@ GROUPS OF FEWER THAN 5 WORKERS THAT APPEAR ON A PAGE (16)
   docs/p6.html: task=Q3_B, group=coded, did not use AI — n = 2; no mean shown
   docs/p6.html: .rules[0] — n = 1; no mean shown
   docs/p6.html: .rules[1] — n = 2; no mean shown
-  docs/p7.html: .rules[0] — n = 1; no mean shown
 
 SUBTRACTION AUDIT (D-019 note 9; Codex CX-001) — written by p4_05_disclosure.py, re-run by the disclosure check
   public tables audited: 29  (every column classified as a count, a mean or neither)
-  published means, effects and gaps: 334  (each one in the ledger)
-  ledger entries on the public site: 338  (of 426 in the private ledger)
+  published means, effects and gaps: 402  (each one in the ledger)
+  ledger entries on the public site: 406  (of 426 in the private ledger)
   groups of linked variables: 55  (numbers that can be combined with one another)
-  small groups of workers tested: 786  (every set of indistinguishable workers under 5 in total)
-  recoverable sums over fewer than 5 workers: 0  (must be 0)
-  recoverable sums if only the small-group rule of the first build applied: 8  (smallest group: 1 worker)
+  small groups of workers tested: 113  (every set of indistinguishable workers under 3 in total)
   smallest mean a public page may show: 3  (D-019 note 1)
-  smallest group that may be recoverable: 5  (D-019 note 9)
-  grader x task views with arm means and distributions withheld: 14  (H1: 13 task(s); H3: 1 task(s))
-  rules: 6  (composite, grader, halves, regression, second-source, small-split)
-  rules a threshold of 3 would still need: 2  (halves, small-split)
+  smallest group that may be recoverable: 3  (D-019 note 11 (the first build used 5))
+  recoverable sums below that size: 0  (must be 0)
+  combined scores of 3 or 4 workers that follow from the published numbers: 7  (allowed; 4 of 3 workers, 3 of 4 workers)
+  rules: 3  (halves, regression, small-split)
+  smallest group that would follow without the rules: 1  (halves: 2; regression: 1; small-split: 1)
   NOT PUBLISHED, so that no such sum can be formed (the private dashboard shows all of it):
-    [composite] mean_dca: 1 entry — the composite needs a complete set of scores, which 5 graded workers of one arm and 4 of the other lack; an arm's mean composite, set against that arm's task means, would give those workers' combined score
-    [grader] dist, ecdf, kde, stats: 56 entries — H1 graded 7 fewer workers than enter the human mean on 13 tasks; H3 graded 12 fewer workers than enter the human mean on Q6_A. With that grader's arm means or distributions, the scores of those workers would follow from the human mean and the other grader
-    [halves] q3b_halves: 1 entry — the two halves leave out the workers without a complete baseline (4 treated and 3 to 5 control workers, depending on the version); the means by half and arm, set against the arm means, would give the mean score of the workers left out
-    [regression] kappa_ladder: 1 entry — a regression with worker fixed effects weights the few workers with a missing answer differently from the rest; run on two scales of the same scores (rubric points and the published z-score) and set against the task means, it would give a combined score of fewer than five of them. The z-score rung reproduces the published coefficient, so the rubric-point rung is left out
-    [second-source] beliefs: 1 entry — the robustness source holds 2 to 4 answers fewer per arm than the primary one; its arm means, set against the primary source's, would give the mean answer of the few workers in between
+    [halves] q3b_halves: 1 entry — the halves leave out the workers without a complete baseline (4 treated and 3 to 5 control workers, depending on the version of the baseline); the means by half and arm of the three versions, set against one another, the arm means and the effects within each half, would give the combined score of two workers
+    [regression] kappa_ladder: 1 entry — a regression with worker fixed effects weights the few workers with a missing answer differently from the rest; run on two scales of the same scores (rubric points and the published z-score) and set against the task means, it would give the score of a single worker. The z-score rung reproduces the published coefficient, so the rubric-point rung is left out
     [small-split] ai_use: 2 entries — a group of 1 splits the treated arm; with the other groups' means it would follow by subtraction from the arm mean
   Not covered by the audit: quantiles, shares at a rubric bound, standard deviations, correlations,
   regression coefficients on a private regressor, and anything that could only be bounded, not computed.
