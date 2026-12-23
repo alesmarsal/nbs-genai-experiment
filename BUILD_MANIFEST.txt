@@ -1,28 +1,32 @@
 BUILD MANIFEST — public results site (generative AI at a central bank)
-build date        2026-12-09
-analysis commit   20a9011  (private repository; never published)
+build date        2026-12-23
+analysis commit   7c7cf47  (private repository; never published)
 built by          Code/dashboard/freeze_public.py from tables written by the analysis pipeline
 status            rebuild of a published site
 
 WHAT THIS BUILD CONTAINS
-  Aggregate tables only: counts, means, shares, quantiles and score distributions by task,
-  grader and experimental arm. No row about an individual. No free text. No names.
+  Tables by task, grader and experimental arm: counts, means, shares, quantiles and score
+  distributions, some of them over one or two workers; and, on the page on the AI graders, the grades
+  of single answers without any identifier. No names. No access IDs. No text written by a participant.
+  Director's ruling of 2026-12-22: only names are withheld; the earlier rule that no figure may rest on
+  fewer than three workers is withdrawn, and this site shows what the private dashboard shows.
 
-BUILT FILES (15 files, 620,320 bytes)
+BUILT FILES (16 files, 891,838 bytes)
   file                                   bytes  sha256        tables embedded
   docs/.nojekyll                             0  e3b0c44298fc  (no data)
-  docs/changelog.html                   37,800  b9a6fc7dec6a  ai_use, attrition, belief_gaps, beliefs, blocks, blocks_q, data_map, floors, grade_coverage, kappa_ladder, mean_dca, mechanism, q3b_half_effects, q3b_halves, q3b_interaction, qte, qte_counts, stats, var_decomp, withheld
-  docs/grades.html                     341,038  81c41e9327ad  agreement, dist, ecdf, kde, qte, stats, withheld
-  docs/index.html                        6,806  326ca57701e4  blocks, data_map, grade_coverage, kappa_ladder, mean_dca, mechanism, qte_counts, stats, withheld
-  docs/methods.html                     14,823  194adb1d92b3  agreement, data_map, disclosure_audit, grade_coverage, withheld
-  docs/p0.html                          12,401  30cf07f2bde2  data_map, grade_coverage, withheld
-  docs/p1.html                          28,565  a0620675d868  ecdf, floors, stats, withheld
-  docs/p2.html                          19,919  754d5aca2cac  kappa_ladder, mean_dca, stats, withheld
-  docs/p3.html                          44,945  de0f38f54654  censoring, ecdf, qte, qte_counts, stats, withheld
-  docs/p4.html                          21,229  dbb178a6cae2  var_decomp, variance_by_category, variance_test, withheld
-  docs/p5.html                          16,487  ce088c091844  blocks, blocks_q, stats, withheld
-  docs/p6.html                          24,853  e1f2df3d2795  ai_use, dist, mechanism, mechanism_transcripts, q3b_half_effects, q3b_halves, q3b_interaction, stats, withheld
-  docs/p7.html                          34,235  8ee6e36e61c2  attrition, belief_gaps, beliefs, wave_evidence, withheld
+  docs/ai_graders.html                 255,454  e1071f110c79  aig_arms, aig_build, aig_dims, aig_effects, aig_levels, aig_models, aig_own, aig_pairs, aig_points, aig_runs, aig_vs_human
+  docs/changelog.html                   60,440  8b0a50a2e78a  ai_use, aig_effects, aig_models, aig_pairs, aig_vs_human, attrition, belief_gaps, beliefs, blocks, blocks_q, data_map, floors, grade_coverage, kappa_ladder, mean_dca, mechanism, q3b_half_effects, q3b_halves, q3b_interaction, qte, qte_counts, stats, var_decomp
+  docs/grades.html                     340,226  7bcc69f800ef  agreement, dist, ecdf, kde, qte, stats
+  docs/index.html                        7,214  e2dea53103df  blocks, data_map, grade_coverage, kappa_ladder, mean_dca, mechanism, qte_counts, stats
+  docs/methods.html                     13,210  264dbaf94106  agreement, data_map, grade_coverage
+  docs/p0.html                          12,498  fd713c256ae1  data_map, grade_coverage
+  docs/p1.html                          28,662  a1bb196dbfd4  ecdf, floors, stats
+  docs/p2.html                          18,784  6014fc322cbe  kappa_ladder, mean_dca, stats
+  docs/p3.html                          45,042  9b30736161d8  censoring, ecdf, qte, qte_counts, stats
+  docs/p4.html                          21,326  52550d18b6f7  var_decomp, variance_by_category, variance_test
+  docs/p5.html                          16,584  24eb887597c7  blocks, blocks_q, stats
+  docs/p6.html                          21,380  b78e415df6f3  ai_use, dist, mechanism, mechanism_transcripts, q3b_half_effects, q3b_halves, q3b_interaction, stats
+  docs/p7.html                          33,799  e8afa4902b78  attrition, belief_gaps, beliefs, wave_evidence
   docs/static/dash.css                   8,861  16e2357eca44  (no data)
   docs/static/dash.js                    8,358  ac919b472317  (no data)
   BUILD_MANIFEST.txt                 this file
@@ -30,7 +34,7 @@ BUILT FILES (15 files, 620,320 bytes)
 OTHER FILES IN THE FOLDER, NOT BUILT HERE (1)
   README.md                                106  73e4cf6a5029
 
-DATA TABLES EMBEDDED (30) — every one is an aggregate table written by a pipeline script
+DATA TABLES EMBEDDED (39) — every one is written by a pipeline script; the pages compute nothing
   agreement  [data/derived/dash/agreement.parquet]  14 rows x 6 columns
       what:    pairwise grader correlation and mean absolute difference
       pages:   grades, methods
@@ -39,6 +43,50 @@ DATA TABLES EMBEDDED (30) — every one is an aggregate table written by a pipel
       what:    coded AI use and mean scores on Q1_B and Q3_B
       pages:   changelog, p6
       columns: task, group, n, mean_score, n_treated, n_coded, n_used
+  aig_arms  [data/derived/grading/dash/arms.parquet]  0 rows x 7 columns
+      what:    AI graders compared: differences between two models by arm (never one model's arms)
+      pages:   ai_graders
+      columns: x, y, level, n, mean_diff, lo, hi
+  aig_build  [data/derived/grading/dash/build.parquet]  1 rows x 11 columns
+      what:    AI graders compared: when and how the tables were built
+      pages:   ai_graders
+      columns: built_at, commit, draws, seed, schema, reference, min_items, passed, scopes, human, treated_complete
+  aig_dims  [data/derived/grading/dash/dims.parquet]  492 rows x 11 columns
+      what:    AI graders compared: mean differences by task, pass, language, length, kind of criterion
+      pages:   ai_graders
+      columns: scope, x, y, dimension, level, order, unit, n, mean_diff, se, mad
+  aig_effects  [data/derived/grading/dash/effects.parquet]  17 rows x 25 columns
+      what:    AI graders compared: difference of arm means by task under a model's grades and under the human grades, with intervals
+      pages:   ai_graders, changelog
+      columns: m, level, is_task, kind, order, workers, n_control, n_treated, ai_control, ai_treated, human_control, human_treated, gap_control, gap_treated, corr_control, corr_treated, effect_ai, effect_ai_lo, effect_ai_hi, effect_human, effect_human_lo, effect_human_hi, diff, diff_lo, diff_hi
+  aig_levels  [data/derived/grading/dash/levels.parquet]  70 rows x 5 columns
+      what:    AI graders compared: mean grade by task and model on the answers all have read
+      pages:   ai_graders
+      columns: m, task, n, mean, sd
+  aig_models  [data/derived/grading/dash/models.parquet]  4 rows x 19 columns
+      what:    AI graders compared: each model, what it has on file
+      pages:   ai_graders, changelog
+      columns: m, slot, label, model, role, prompts, valid_first, valid_second, missing, other_model, tries, rejected_tries, seconds_median, cost_per_prompt, first_reply, last_reply, account, answers, answers_pilot
+  aig_own  [data/derived/grading/dash/own.parquet]  8 rows x 14 columns
+      what:    AI graders compared: each model against its own second reading
+      pages:   ai_graders
+      columns: scope, m, items, tasks, mean_diff, mad, identical, within_one, r_within, r_lo, r_hi, mad_single, mad_single_lo, mad_single_hi
+  aig_pairs  [data/derived/grading/dash/pairs.parquet]  18 rows x 31 columns
+      what:    AI graders compared: agreement of each pair of models on each sample
+      pages:   ai_graders, changelog
+      columns: scope, x, y, items, tasks, readings, mean_diff, mean_diff_lo, mean_diff_hi, mad, identical, within_one, r_within, r_lo, r_hi, slope, slope_lo, slope_hi, sd_x, sd_y, pairs, same, tied, reversed, mad_single, mad_single_lo, mad_single_hi, identical_single, sd_task_diff, largest_task, largest_task_diff
+  aig_points  [data/derived/grading/dash/points.parquet]  566 rows x 7 columns
+      what:    AI graders compared: control answers one by one, grade under each model, no identifier
+      pages:   ai_graders
+      columns: scope, task, opus55, astra, fable52, fable5, human
+  aig_runs  [data/derived/grading/dash/runs.parquet]  8 rows x 8 columns
+      what:    AI graders compared: prompts on file by model and stage of the run
+      pages:   ai_graders
+      columns: m, phase, planned, stored, valid_first, valid_second, missing, other_model
+  aig_vs_human  [data/derived/grading/dash/vs_human.parquet]  27 rows x 31 columns
+      what:    AI graders compared: each model against the human graders on the pilot sample, by kind of task
+      pages:   ai_graders, changelog
+      columns: subset, kind, m, items, tasks, readings, mean_diff, mean_diff_lo, mean_diff_hi, mad, identical, within_one, r_within, r_lo, r_hi, slope, slope_lo, slope_hi, sd_x, sd_y, pairs, same, tied, reversed, mad_single, mad_single_lo, mad_single_hi, identical_single, sd_task_diff, largest_task, largest_task_diff
   attrition  [data/derived/dash/attrition.parquet]  6 rows x 6 columns
       what:    survey response by wave and arm
       pages:   changelog, p7
@@ -67,10 +115,6 @@ DATA TABLES EMBEDDED (30) — every one is an aggregate table written by a pipel
       what:    coverage of each data layer
       pages:   changelog, index, methods, p0
       columns: layer, what, n, n_arm_A, n_arm_B, n_unlinked, source, note, arm_A_total, arm_B_total
-  disclosure_audit  [data/derived/dash/disclosure_audit.parquet]  11 rows x 3 columns
-      what:    result of the subtraction audit
-      pages:   methods
-      columns: what, value, note
   dist  [data/derived/dash/dist.parquet]  2352 rows x 10 columns
       what:    histogram bins with explicit floor and ceiling masses
       pages:   grades, p6
@@ -147,71 +191,88 @@ DATA TABLES EMBEDDED (30) — every one is an aggregate table written by a pipel
       what:    agreement between the two sources of the pre-task item
       pages:   p7
       columns: wave, n_both, n_equal, corr, n_differ, min_gap, max_gap
-  withheld  [data/derived/dash/withheld.parquet]  4 rows x 5 columns
-      what:    what the public site leaves empty, and why
-      pages:   changelog, grades, index, methods, p0, p1, p2, p3, p4, p5, p6, p7
-      columns: table, where, columns, rule, reason
 
-PUBLIC NUMBERS TRACKED FOR THE CHANGELOG: 264 itemised, plus a fingerprint of all embedded numbers for each of 11 pages
-  Changed since the last published build: 4
-    all 37,369 numbers embedded in the page “Grade distributions”: fingerprint b1bd9e138cf7 -> fingerprint e98217a0dd88  [F-040]
-    all 29 numbers embedded in the page “Methods”: fingerprint 3171d06dcacc -> fingerprint fdb45f4df619  [F-040]
-    all 225 numbers embedded in the page “Mean effects”: fingerprint 2a752d3f7789 -> fingerprint 6647204f9740  [F-040]
-    all 450 numbers embedded in the page “Beliefs and experience”: fingerprint efd8e14cd9aa -> fingerprint a52f45c37662  [F-040]
+PUBLIC NUMBERS TRACKED FOR THE CHANGELOG: 318 itemised, plus a fingerprint of all embedded numbers for each of 12 pages
+  Changed since the last published build: 58
+    AI graders: distinct answers read by Astra (gpt-6.3): not shown -> 566.0  [F-052,F-053,F-055,F-056,F-057]
+    AI graders: distinct answers read by Fable 5: not shown -> 58.0  [F-052,F-053,F-055,F-056,F-057]
+    AI graders: distinct answers read by Fable 5.2: not shown -> 58.0  [F-052,F-053,F-055,F-056,F-057]
+    AI graders: distinct answers read by Opus 5.5: not shown -> 1168.0  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, control answers: Opus 5.5 against Astra (gpt-6.3), answers both have read: not shown -> 566.0  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, control answers: Opus 5.5 against Astra (gpt-6.3), mean difference in rubric points: not shown -> -0.367  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, control answers: Opus 5.5 against Astra (gpt-6.3), correlation within task: not shown -> 0.976  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, control answers: Opus 5.5 against Astra (gpt-6.3), pairs of answers that keep their order: not shown -> 8619.0  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q1_A: Opus 5.5 minus the human graders: not shown -> -0.61  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q1_B: Opus 5.5 minus the human graders: not shown -> 0.66  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q2_A: Opus 5.5 minus the human graders: not shown -> -0.9  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q2_B: Opus 5.5 minus the human graders: not shown -> 0.38  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q3_A: Opus 5.5 minus the human graders: not shown -> -0.06  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q3_B: Opus 5.5 minus the human graders: not shown -> -0.3  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q4_A: Opus 5.5 minus the human graders: not shown -> -0.8  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q4_B: Opus 5.5 minus the human graders: not shown -> -2.04  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q5_A: Opus 5.5 minus the human graders: not shown -> -0.27  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q5_B: Opus 5.5 minus the human graders: not shown -> 0.03  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q6_A: Opus 5.5 minus the human graders: not shown -> -1.48  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q6_B: Opus 5.5 minus the human graders: not shown -> -0.02  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q7_A: Opus 5.5 minus the human graders: not shown -> -0.15  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, Q7_B: Opus 5.5 minus the human graders: not shown -> -0.05  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, mean of the 14 task figures: graded by Opus 5.5, rubric points: not shown -> 2.11  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, mean of the 14 task figures: Opus 5.5 minus the human graders: not shown -> -0.4  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, mean of the 14 task figures: graded by the human graders, same answers: not shown -> 2.51  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, free-text tasks: graded by Opus 5.5, rubric points: not shown -> 2.55  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, free-text tasks: Opus 5.5 minus the human graders: not shown -> -0.63  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, free-text tasks: graded by the human graders, same answers: not shown -> 3.18  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, tasks a count or a key decides: graded by Opus 5.5, rubric points: not shown -> 1.53  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, tasks a count or a key decides: Opus 5.5 minus the human graders: not shown -> -0.09  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, effect of AI on the grade, tasks a count or a key decides: graded by the human graders, same answers: not shown -> 1.62  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: the two human graders against each other, correlation within task: not shown -> 0.907  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Astra (gpt-6.3) against the human graders, mean difference in rubric points: not shown -> -0.159  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Astra (gpt-6.3) against the human graders, correlation within task: not shown -> 0.893  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Fable 5.2 against the human graders, mean difference in rubric points: not shown -> -0.418  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Fable 5.2 against the human graders, correlation within task: not shown -> 0.922  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Fable 5 against the human graders, mean difference in rubric points: not shown -> -0.099  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Fable 5 against the human graders, correlation within task: not shown -> 0.899  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Opus 5.5 against the human graders, mean difference in rubric points: not shown -> -0.453  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Opus 5.5 against the human graders, correlation within task: not shown -> 0.903  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Astra (gpt-6.3), its two passes, correlation within task: not shown -> 0.983  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Fable 5.2, its two passes, correlation within task: not shown -> 0.975  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Fable 5, its two passes, correlation within task: not shown -> 0.983  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot sample: Opus 5.5, its two passes, correlation within task: not shown -> 0.974  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot answers: Opus 5.5 against Fable 5.2, answers both have read: not shown -> 58.0  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot answers: Opus 5.5 against Fable 5.2, mean difference in rubric points: not shown -> -0.034  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot answers: Opus 5.5 against Fable 5.2, correlation within task: not shown -> 0.988  [F-052,F-053,F-055,F-056,F-057]
+    AI graders, pilot answers: Opus 5.5 against Fable 5.2, pairs of answers that keep their order: not shown -> 69.0  [F-052,F-053,F-055,F-056,F-057]
+    Q3_B mean, higher-baseline half, control: not shown -> 9.1304  [F-052,F-053,F-055,F-056,F-057]
+    Q3_B mean, higher-baseline half, with AI: not shown -> 5.8864  [F-052,F-053,F-055,F-056,F-057]
+    Q3_B mean, lower-baseline half, control: not shown -> 7.5  [F-052,F-053,F-055,F-056,F-057]
+    Q3_B mean, lower-baseline half, with AI: not shown -> 5.6667  [F-052,F-053,F-055,F-056,F-057]
+    kappa, (a') regression AIxNR, raw: not shown -> 1.925  [F-052,F-053,F-055,F-056,F-057]
+    kappa, (b') regression AIxNR, drop pair, raw: not shown -> 1.968  [F-052,F-053,F-055,F-056,F-057]
+    all 5,748 numbers embedded in the page “AI graders compared”: not shown -> fingerprint c5af93c1151a  [F-052,F-053,F-055,F-056,F-057]
+    all 15 numbers embedded in the page “Methods”: fingerprint fdb45f4df619 -> fingerprint a4a1d013b015  [F-052,F-053,F-055,F-056,F-057]
+    all 228 numbers embedded in the page “Mean effects”: fingerprint 6647204f9740 -> fingerprint fdfd080ac1b3  [F-052,F-053,F-055,F-056,F-057]
+    all 383 numbers embedded in the page “Mechanism pair”: fingerprint 61d42fd2500c -> fingerprint f321bf72e110  [F-052,F-053,F-055,F-056,F-057]
 
 DISCLOSURE CHECK — run on the built files and on every other file in the folder, before writing
     ok   positive control: all 2877 roster name cells with a scannable name are detected (285 distinct name tokens; 20 cells hold only titles or tokens under 3 letters)
     ok   positive control: all 165 access IDs are detected
     ..   2 roster tokens shorter than 3 letters cannot be scanned as words (known limit)
-    ok   16 files, 620,426 bytes: no roster name, access ID, e-mail address, identifier field name or local path
-    ok   12 built pages: banner, noindex, build date, one analysis commit, passing checks, no private link, no external address but the chart library
-    ok   embedded data: no identifier key, no text value over 400 characters (longest 358), no mean over fewer than 3 workers
-    ok   subtraction audit: 402 published means, effects and gaps in 29 tables, each traced to the workers behind it; no combination leaves a sum over fewer than 3 workers (113 small groups tested, 3 publication rules applied)
-    ok   12 built pages embed exactly what the current tables and publication rules produce
+    ok   17 files, 891,944 bytes: no roster name, access ID, e-mail address, identifier field name or local path
+    ok   13 built pages: banner, noindex, build date, one analysis commit, passing checks, no private link, no external address but the chart library
+    ok   embedded data: no identifier key, no text value over 400 characters (longest 164)
+    ok   13 built pages embed exactly what the current tables produce, and exactly what the private dashboard embeds for the same page
   RESULT: PASS
 
-GROUPS OF FEWER THAN 5 WORKERS THAT APPEAR ON A PAGE (13)
-  A count is shown; a mean is shown only for 3 or more workers. Where such a group is one part of a
-  split of an arm, the means of all parts are withheld, so that none follows by subtraction.
-  docs/methods.html: .rules[0] — n = 1; no mean shown
-  docs/methods.html: .rules[1] — n = 1; no mean shown
-  docs/methods.html: .rules[2] — n = 2; no mean shown
-  docs/p0.html: what=scores that average three grades — n = 0; no mean shown
-  docs/p0.html: what=all 14 generalist answers as text — n = 0; no mean shown
-  docs/p2.html: .rules[0] — n = 1; no mean shown
-  docs/p5.html: block=finance — min_cell = 3; no mean shown
-  docs/p5.html: block=hr_other — min_cell = 2; no mean shown
-  docs/p5.html: block=supervision_math — min_cell = 3; no mean shown
-  docs/p6.html: task=Q1_B, group=coded, did not use AI — n = 1; no mean shown
-  docs/p6.html: task=Q3_B, group=coded, did not use AI — n = 2; no mean shown
-  docs/p6.html: .rules[0] — n = 1; no mean shown
-  docs/p6.html: .rules[1] — n = 2; no mean shown
-
-SUBTRACTION AUDIT (D-019 note 9; Codex CX-001) — written by p4_05_disclosure.py, re-run by the disclosure check
-  public tables audited: 29  (every column classified as a count, a mean or neither)
-  published means, effects and gaps: 402  (each one in the ledger)
-  ledger entries on the public site: 406  (of 426 in the private ledger)
-  groups of linked variables: 55  (numbers that can be combined with one another)
-  small groups of workers tested: 113  (every set of indistinguishable workers under 3 in total)
-  smallest mean a public page may show: 3  (D-019 note 1)
-  smallest group that may be recoverable: 3  (D-019 note 11 (the first build used 5))
-  recoverable sums below that size: 0  (must be 0)
-  combined scores of 3 or 4 workers that follow from the published numbers: 7  (allowed; 4 of 3 workers, 3 of 4 workers)
-  rules: 3  (halves, regression, small-split)
-  smallest group that would follow without the rules: 1  (halves: 2; regression: 1; small-split: 1)
-  NOT PUBLISHED, so that no such sum can be formed (the private dashboard shows all of it):
-    [halves] q3b_halves: 1 entry — the halves leave out the workers without a complete baseline (4 treated and 3 to 5 control workers, depending on the version of the baseline); the means by half and arm of the three versions, set against one another, the arm means and the effects within each half, would give the combined score of two workers
-    [regression] kappa_ladder: 1 entry — a regression with worker fixed effects weights the few workers with a missing answer differently from the rest; run on two scales of the same scores (rubric points and the published z-score) and set against the task means, it would give the score of a single worker. The z-score rung reproduces the published coefficient, so the rubric-point rung is left out
-    [small-split] ai_use: 2 entries — a group of 1 splits the treated arm; with the other groups' means it would follow by subtraction from the arm mean
-  Not covered by the audit: quantiles, shares at a rubric bound, standard deviations, correlations,
-  regression coefficients on a private regressor, and anything that could only be bounded, not computed.
-
-FOR THE AUDIT — what a reader could still learn about a person
+WHAT A READER CAN LEARN ABOUT A PERSON (director's ruling of 2026-12-22: only names are withheld)
+  - Scores of single workers, without a name: some means cover one or two workers, and means over
+    nearly the same workers give, by subtraction, the score of the few in between. No name, access ID,
+    job title or organisational unit stands beside any number.
   - Score distributions (histograms, cumulative curves) are shown per task, grader and arm, with
-    31 to 56 workers in each. A curve lists the scores of one arm on one task; scores are
-    not linked across tasks, graders or surveys, so no worker's profile can be assembled.
+    31 to 56 workers in each. A curve lists the scores of one arm on one task.
   - Survey items show the lowest and highest answer in each wave and arm (29 to 56 answers).
-  - Specialist results are shown for 6 blocks of 6 to 23 workers, as block means only.
+  - Specialist results are shown for 6 blocks of 6 to 23 workers, as block means.
+  - AI graders compared: 566 control answers one by one — the task and the grade under each AI model,
+    and for 58 of them the mean human grade. No identifier of an answer or of a person.
   - Not scanned: name tokens shorter than three letters; the human graders' own names,
     which appear in no roster sheet and in no table read by the pipeline.
   - Author names: the two authors may be named in full in README.md and on the Methods page, and
