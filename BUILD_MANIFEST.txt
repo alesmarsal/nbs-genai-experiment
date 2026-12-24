@@ -1,6 +1,6 @@
 BUILD MANIFEST — public results site (generative AI at a central bank)
-build date        2026-12-23
-analysis commit   7c7cf47  (private repository; never published)
+build date        2026-12-24
+analysis commit   f998b64  (private repository; never published)
 built by          Code/dashboard/freeze_public.py from tables written by the analysis pipeline
 status            rebuild of a published site
 
@@ -11,22 +11,22 @@ WHAT THIS BUILD CONTAINS
   Director's ruling of 2026-12-22: only names are withheld; the earlier rule that no figure may rest on
   fewer than three workers is withdrawn, and this site shows what the private dashboard shows.
 
-BUILT FILES (16 files, 891,838 bytes)
+BUILT FILES (16 files, 1,029,449 bytes)
   file                                   bytes  sha256        tables embedded
   docs/.nojekyll                             0  e3b0c44298fc  (no data)
-  docs/ai_graders.html                 255,454  e1071f110c79  aig_arms, aig_build, aig_dims, aig_effects, aig_levels, aig_models, aig_own, aig_pairs, aig_points, aig_runs, aig_vs_human
-  docs/changelog.html                   60,440  8b0a50a2e78a  ai_use, aig_effects, aig_models, aig_pairs, aig_vs_human, attrition, belief_gaps, beliefs, blocks, blocks_q, data_map, floors, grade_coverage, kappa_ladder, mean_dca, mechanism, q3b_half_effects, q3b_halves, q3b_interaction, qte, qte_counts, stats, var_decomp
-  docs/grades.html                     340,226  7bcc69f800ef  agreement, dist, ecdf, kde, qte, stats
-  docs/index.html                        7,214  e2dea53103df  blocks, data_map, grade_coverage, kappa_ladder, mean_dca, mechanism, qte_counts, stats
-  docs/methods.html                     13,210  264dbaf94106  agreement, data_map, grade_coverage
-  docs/p0.html                          12,498  fd713c256ae1  data_map, grade_coverage
-  docs/p1.html                          28,662  a1bb196dbfd4  ecdf, floors, stats
-  docs/p2.html                          18,784  6014fc322cbe  kappa_ladder, mean_dca, stats
-  docs/p3.html                          45,042  9b30736161d8  censoring, ecdf, qte, qte_counts, stats
-  docs/p4.html                          21,326  52550d18b6f7  var_decomp, variance_by_category, variance_test
-  docs/p5.html                          16,584  24eb887597c7  blocks, blocks_q, stats
-  docs/p6.html                          21,380  b78e415df6f3  ai_use, dist, mechanism, mechanism_transcripts, q3b_half_effects, q3b_halves, q3b_interaction, stats
-  docs/p7.html                          33,799  e8afa4902b78  attrition, belief_gaps, beliefs, wave_evidence
+  docs/ai_graders.html                 255,454  d71a373eb536  aig_arms, aig_build, aig_dims, aig_effects, aig_levels, aig_models, aig_own, aig_pairs, aig_points, aig_runs, aig_vs_human
+  docs/changelog.html                   88,547  2a97cd1fcc3c  ai_use, aig_effects, aig_models, aig_pairs, aig_vs_human, attrition, belief_gaps, beliefs, blocks, blocks_q, data_map, floors, grade_coverage, kappa_ladder, mean_dca, mechanism, q3b_half_effects, q3b_halves, q3b_interaction, qte, qte_counts, stats, var_decomp
+  docs/grades.html                     449,061  725565c1c416  agreement, dist, ecdf, kde, qte, stats
+  docs/index.html                        7,252  4b3fd9a5dff2  blocks, data_map, grade_coverage, kappa_ladder, mean_dca, mechanism, qte_counts, stats
+  docs/methods.html                     13,841  8cdbbec2536a  agreement, data_map, grade_coverage, stats
+  docs/p0.html                          12,498  23b40a12e10d  data_map, grade_coverage
+  docs/p1.html                          28,662  08ffc8f7c60a  ecdf, floors, stats
+  docs/p2.html                          18,784  d98a43c33c73  kappa_ladder, mean_dca, stats
+  docs/p3.html                          45,042  1301771e1472  censoring, ecdf, qte, qte_counts, stats
+  docs/p4.html                          21,326  4fc1a65fd418  var_decomp, variance_by_category, variance_test
+  docs/p5.html                          16,584  51d0fd02e85a  blocks, blocks_q, stats
+  docs/p6.html                          21,380  edd0afa7c2e5  ai_use, dist, mechanism, mechanism_transcripts, q3b_half_effects, q3b_halves, q3b_interaction, stats
+  docs/p7.html                          33,799  4cc8c4dec6ff  attrition, belief_gaps, beliefs, wave_evidence
   docs/static/dash.css                   8,861  16e2357eca44  (no data)
   docs/static/dash.js                    8,358  ac919b472317  (no data)
   BUILD_MANIFEST.txt                 this file
@@ -115,11 +115,11 @@ DATA TABLES EMBEDDED (39) — every one is written by a pipeline script; the pag
       what:    coverage of each data layer
       pages:   changelog, index, methods, p0
       columns: layer, what, n, n_arm_A, n_arm_B, n_unlinked, source, note, arm_A_total, arm_B_total
-  dist  [data/derived/dash/dist.parquet]  2352 rows x 10 columns
+  dist  [data/derived/dash/dist.parquet]  3136 rows x 10 columns
       what:    histogram bins with explicit floor and ceiling masses
       pages:   grades, p6
       columns: grader, task, arm, n, scale, kind, lo, hi, count, share
-  ecdf  [data/derived/dash/ecdf.parquet]  1341 rows x 6 columns
+  ecdf  [data/derived/dash/ecdf.parquet]  1816 rows x 6 columns
       what:    empirical distribution functions by arm
       pages:   grades, p1, p3
       columns: grader, task, scale, arm, x, cum
@@ -135,7 +135,7 @@ DATA TABLES EMBEDDED (39) — every one is written by a pipeline script; the pag
       what:    kappa under each specification
       pages:   changelog, index, p2
       columns: rung, scale, kappa, se
-  kde  [data/derived/dash/kde.parquet]  20328 rows x 6 columns
+  kde  [data/derived/dash/kde.parquet]  27104 rows x 6 columns
       what:    kernel densities with boundary reflection
       pages:   grades
       columns: grader, task, scale, arm, x, density
@@ -163,17 +163,17 @@ DATA TABLES EMBEDDED (39) — every one is written by a pipeline script; the pag
       what:    Q3_B AI x baseline, three baseline definitions
       pages:   changelog, p6
       columns: spec, n, n_t, n_c, b_AI, se_AI, b_base, se_base, b_AIxbase, se_AIxbase, corr_base_y_control, corr_base_y_treated
-  qte  [data/derived/dash/qte.parquet]  124 rows x 43 columns
+  qte  [data/derived/dash/qte.parquet]  166 rows x 43 columns
       what:    per grader x task x scale: QTE profile, slope, CI, p
       pages:   changelog, grades, p3
       columns: n_t, n_c, slope, slope_lo, slope_hi, q10, q10_lo, q10_hi, q25, q25_lo, q25_hi, q50, q50_lo, q50_hi, q75, q75_lo, q75_hi, q90, q90_lo, q90_hi, unit, unit_kind, sd_c, grader, scale, p_p303, p_corrected, slope_csd, q10_csd, q10_lo_csd, q10_hi_csd, q25_csd, q25_lo_csd, q25_hi_csd, q50_csd, q50_lo_csd, q50_hi_csd, q75_csd, q75_lo_csd, q75_hi_csd, q90_csd, q90_lo_csd, q90_hi_csd
-  qte_counts  [data/derived/dash/qte_counts.parquet]  8 rows x 7 columns
+  qte_counts  [data/derived/dash/qte_counts.parquet]  10 rows x 7 columns
       what:    number of tasks with a negative, zero or positive QTE slope
       pages:   changelog, index, p3
       columns: grader, scale, n, negative, zero, positive, ci_excludes_zero
-  stats  [data/derived/dash/stats.parquet]  124 rows x 18 columns
+  stats  [data/derived/dash/stats.parquet]  166 rows x 18 columns
       what:    per grader x task x scale: n, mean, SD, bound shares, effect, SE
-      pages:   changelog, grades, index, p1, p2, p3, p5, p6
+      pages:   changelog, grades, index, methods, p1, p2, p3, p5, p6
       columns: grader, unit, unit_kind, category, scale, n_t, n_c, mean_t, mean_c, sd_t, sd_c, floor_t, floor_c, ceil_t, ceil_c, effect, se, se_kind
   var_decomp  [data/derived/dash/var_decomp.parquet]  2 rows x 41 columns
       what:    variance decomposition of measured individual effects
@@ -192,72 +192,100 @@ DATA TABLES EMBEDDED (39) — every one is written by a pipeline script; the pag
       pages:   p7
       columns: wave, n_both, n_equal, corr, n_differ, min_gap, max_gap
 
-PUBLIC NUMBERS TRACKED FOR THE CHANGELOG: 318 itemised, plus a fingerprint of all embedded numbers for each of 12 pages
-  Changed since the last published build: 58
-    AI graders: distinct answers read by Astra (gpt-6.3): not shown -> 566.0  [F-052,F-053,F-055,F-056,F-057]
-    AI graders: distinct answers read by Fable 5: not shown -> 58.0  [F-052,F-053,F-055,F-056,F-057]
-    AI graders: distinct answers read by Fable 5.2: not shown -> 58.0  [F-052,F-053,F-055,F-056,F-057]
-    AI graders: distinct answers read by Opus 5.5: not shown -> 1168.0  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, control answers: Opus 5.5 against Astra (gpt-6.3), answers both have read: not shown -> 566.0  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, control answers: Opus 5.5 against Astra (gpt-6.3), mean difference in rubric points: not shown -> -0.367  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, control answers: Opus 5.5 against Astra (gpt-6.3), correlation within task: not shown -> 0.976  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, control answers: Opus 5.5 against Astra (gpt-6.3), pairs of answers that keep their order: not shown -> 8619.0  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q1_A: Opus 5.5 minus the human graders: not shown -> -0.61  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q1_B: Opus 5.5 minus the human graders: not shown -> 0.66  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q2_A: Opus 5.5 minus the human graders: not shown -> -0.9  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q2_B: Opus 5.5 minus the human graders: not shown -> 0.38  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q3_A: Opus 5.5 minus the human graders: not shown -> -0.06  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q3_B: Opus 5.5 minus the human graders: not shown -> -0.3  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q4_A: Opus 5.5 minus the human graders: not shown -> -0.8  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q4_B: Opus 5.5 minus the human graders: not shown -> -2.04  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q5_A: Opus 5.5 minus the human graders: not shown -> -0.27  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q5_B: Opus 5.5 minus the human graders: not shown -> 0.03  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q6_A: Opus 5.5 minus the human graders: not shown -> -1.48  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q6_B: Opus 5.5 minus the human graders: not shown -> -0.02  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q7_A: Opus 5.5 minus the human graders: not shown -> -0.15  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, Q7_B: Opus 5.5 minus the human graders: not shown -> -0.05  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, mean of the 14 task figures: graded by Opus 5.5, rubric points: not shown -> 2.11  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, mean of the 14 task figures: Opus 5.5 minus the human graders: not shown -> -0.4  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, mean of the 14 task figures: graded by the human graders, same answers: not shown -> 2.51  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, free-text tasks: graded by Opus 5.5, rubric points: not shown -> 2.55  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, free-text tasks: Opus 5.5 minus the human graders: not shown -> -0.63  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, free-text tasks: graded by the human graders, same answers: not shown -> 3.18  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, tasks a count or a key decides: graded by Opus 5.5, rubric points: not shown -> 1.53  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, tasks a count or a key decides: Opus 5.5 minus the human graders: not shown -> -0.09  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, effect of AI on the grade, tasks a count or a key decides: graded by the human graders, same answers: not shown -> 1.62  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: the two human graders against each other, correlation within task: not shown -> 0.907  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Astra (gpt-6.3) against the human graders, mean difference in rubric points: not shown -> -0.159  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Astra (gpt-6.3) against the human graders, correlation within task: not shown -> 0.893  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Fable 5.2 against the human graders, mean difference in rubric points: not shown -> -0.418  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Fable 5.2 against the human graders, correlation within task: not shown -> 0.922  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Fable 5 against the human graders, mean difference in rubric points: not shown -> -0.099  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Fable 5 against the human graders, correlation within task: not shown -> 0.899  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Opus 5.5 against the human graders, mean difference in rubric points: not shown -> -0.453  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Opus 5.5 against the human graders, correlation within task: not shown -> 0.903  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Astra (gpt-6.3), its two passes, correlation within task: not shown -> 0.983  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Fable 5.2, its two passes, correlation within task: not shown -> 0.975  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Fable 5, its two passes, correlation within task: not shown -> 0.983  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot sample: Opus 5.5, its two passes, correlation within task: not shown -> 0.974  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot answers: Opus 5.5 against Fable 5.2, answers both have read: not shown -> 58.0  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot answers: Opus 5.5 against Fable 5.2, mean difference in rubric points: not shown -> -0.034  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot answers: Opus 5.5 against Fable 5.2, correlation within task: not shown -> 0.988  [F-052,F-053,F-055,F-056,F-057]
-    AI graders, pilot answers: Opus 5.5 against Fable 5.2, pairs of answers that keep their order: not shown -> 69.0  [F-052,F-053,F-055,F-056,F-057]
-    Q3_B mean, higher-baseline half, control: not shown -> 9.1304  [F-052,F-053,F-055,F-056,F-057]
-    Q3_B mean, higher-baseline half, with AI: not shown -> 5.8864  [F-052,F-053,F-055,F-056,F-057]
-    Q3_B mean, lower-baseline half, control: not shown -> 7.5  [F-052,F-053,F-055,F-056,F-057]
-    Q3_B mean, lower-baseline half, with AI: not shown -> 5.6667  [F-052,F-053,F-055,F-056,F-057]
-    kappa, (a') regression AIxNR, raw: not shown -> 1.925  [F-052,F-053,F-055,F-056,F-057]
-    kappa, (b') regression AIxNR, drop pair, raw: not shown -> 1.968  [F-052,F-053,F-055,F-056,F-057]
-    all 5,748 numbers embedded in the page “AI graders compared”: not shown -> fingerprint c5af93c1151a  [F-052,F-053,F-055,F-056,F-057]
-    all 15 numbers embedded in the page “Methods”: fingerprint fdb45f4df619 -> fingerprint a4a1d013b015  [F-052,F-053,F-055,F-056,F-057]
-    all 228 numbers embedded in the page “Mean effects”: fingerprint 6647204f9740 -> fingerprint fdfd080ac1b3  [F-052,F-053,F-055,F-056,F-057]
-    all 383 numbers embedded in the page “Mechanism pair”: fingerprint 61d42fd2500c -> fingerprint f321bf72e110  [F-052,F-053,F-055,F-056,F-057]
+PUBLIC NUMBERS TRACKED FOR THE CHANGELOG: 402 itemised, plus a fingerprint of all embedded numbers for each of 12 pages
+  Changed since the last published build: 86
+    AI effect under the grades of Opus 5.5 (AI grader), Q1_A, ns: not shown -> 0.566  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q1_A, raw: not shown -> 1.502  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q1_B, ns: not shown -> 0.957  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q1_B, raw: not shown -> 4.909  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q2_A, ns: not shown -> 1.688  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q2_A, raw: not shown -> 2.034  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q2_B, ns: not shown -> 0.835  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q2_B, raw: not shown -> 3.289  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q3_A, ns: not shown -> -0.483  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q3_A, raw: not shown -> 0.02  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q3_B, ns: not shown -> -1.346  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q3_B, raw: not shown -> -2.805  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q4_A, ns: not shown -> 1.848  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q4_A, raw: not shown -> 2.88  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q4_B, ns: not shown -> 1.807  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q4_B, raw: not shown -> 2.451  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q5_A, ns: not shown -> -0.044  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q5_A, raw: not shown -> -0.373  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q5_B, ns: not shown -> 0.823  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q5_B, raw: not shown -> 5.264  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q6_A, ns: not shown -> 2.013  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q6_A, raw: not shown -> 2.303  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q6_B, ns: not shown -> 1.897  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q6_B, raw: not shown -> 3.285  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q7_A, ns: not shown -> 1.682  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q7_A, raw: not shown -> 3.116  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q7_B, ns: not shown -> 1.757  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), Q7_B, raw: not shown -> 2.295  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_a, ns: not shown -> 0.389  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_a, raw: not shown -> 2.446  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_ic, ns: not shown -> 1.719  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_ic, raw: not shown -> 2.705  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_lm, ns: not shown -> 1.955  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_lm, raw: not shown -> 2.794  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_nc, ns: not shown -> 1.261  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_nc, raw: not shown -> 2.662  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_nm, ns: not shown -> 1.828  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_nm, raw: not shown -> 2.665  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_rc, ns: not shown -> 0.762  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_rc, raw: not shown -> 3.206  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_rm, ns: not shown -> -0.914  [F-058]
+    AI effect under the grades of Opus 5.5 (AI grader), pool_rm, raw: not shown -> -1.392  [F-058]
+    all 49,791 numbers embedded in the page “Grade distributions”: fingerprint e98217a0dd88 -> fingerprint 221f16700d1f  [F-058]
+    all 18 numbers embedded in the page “Methods”: fingerprint a4a1d013b015 -> fingerprint e9394fd0e5ff  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q1_A, ns: not shown -> -1.311  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q1_A, raw: not shown -> -3.416  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q1_B, ns: not shown -> -1.907  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q1_B, raw: not shown -> -6.18  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q2_A, ns: not shown -> -0.736  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q2_A, raw: not shown -> -1.652  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q2_B, ns: not shown -> -2.854  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q2_B, raw: not shown -> -11.124  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q3_A, ns: not shown -> -0.384  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q3_A, raw: not shown -> -3.64  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q3_B, ns: not shown -> 0.498  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q3_B, raw: not shown -> 3.0  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q4_A, ns: not shown -> -1.374  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q4_A, raw: not shown -> -2.135  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q4_B, ns: not shown -> -0.463  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q4_B, raw: not shown -> -4.222  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q5_A, ns: not shown -> 0.0  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q5_A, raw: not shown -> 0.0  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q5_B, ns: not shown -> -0.817  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q5_B, raw: not shown -> -4.333  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q6_A, ns: not shown -> -1.854  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q6_A, raw: not shown -> -1.711  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q6_B, ns: not shown -> -0.384  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q6_B, raw: not shown -> 0.337  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q7_A, ns: not shown -> -2.207  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q7_A, raw: not shown -> -6.317  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q7_B, ns: not shown -> -0.491  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), Q7_B, raw: not shown -> -2.27  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_a, ns: not shown -> -0.408  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_a, raw: not shown -> -2.166  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_ic, ns: not shown -> -1.349  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_ic, raw: not shown -> -4.294  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_lm, ns: not shown -> -1.119  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_lm, raw: not shown -> -0.687  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_nc, ns: not shown -> -1.795  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_nc, raw: not shown -> -6.388  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_nm, ns: not shown -> -0.919  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_nm, raw: not shown -> -3.178  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_rc, ns: not shown -> -1.609  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_rc, raw: not shown -> -4.798  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_rm, ns: not shown -> 0.057  [F-058]
+    QTE slope under the grades of Opus 5.5 (AI grader), pool_rm, raw: not shown -> -0.32  [F-058]
 
 DISCLOSURE CHECK — run on the built files and on every other file in the folder, before writing
     ok   positive control: all 2877 roster name cells with a scannable name are detected (285 distinct name tokens; 20 cells hold only titles or tokens under 3 letters)
     ok   positive control: all 165 access IDs are detected
     ..   2 roster tokens shorter than 3 letters cannot be scanned as words (known limit)
-    ok   17 files, 891,944 bytes: no roster name, access ID, e-mail address, identifier field name or local path
+    ok   17 files, 1,029,555 bytes: no roster name, access ID, e-mail address, identifier field name or local path
     ok   13 built pages: banner, noindex, build date, one analysis commit, passing checks, no private link, no external address but the chart library
     ok   embedded data: no identifier key, no text value over 400 characters (longest 164)
     ok   13 built pages embed exactly what the current tables produce, and exactly what the private dashboard embeds for the same page
